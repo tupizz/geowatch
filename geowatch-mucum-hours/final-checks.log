@@ -1,0 +1,607 @@
+commit 482829f32ebd122ca7c4d2c06f6cf3cb7a5439f3
+base   4a2a3ccb64b1b6bcc71ad3bca8d7db748e0c331d
+node v24.13.0, Python 3.12.3
+2026-12-30 23:40 UTC
+uncommitted files before the run: 0
+
+$ /usr/bin/git diff --check origin/main HEAD
+exit code 0
+
+$ python -I .github/community.py 4a2a3ccb64b1b6bcc71ad3bca8d7db748e0c331d
+Community checks passed.
+exit code 0
+
+$ npm test
+
+> test
+> npm run seo:check && node --test scripts/check.mjs scripts/poll.test.mjs scripts/subscriptions.test.mjs scripts/water_cesan.test.mjs scripts/mucum.test.mjs
+
+
+> seo:check
+> node scripts/assemble.mjs && node scripts/search/audit.mjs
+
+Search audit passed for 3552 pages with unique metadata and reachable canonical URLs.
+✔ directory covers all ranked distributors and eight connected utilities (16.91ms)
+✔ bundled map layers and city index (5.3145ms)
+✔ water notice survey agrees with its own definitions and the documented counts (10.124917ms)
+✔ distributor survey agrees with the directory, its own definitions and the documented counts (9.82ms)
+✔ only known station links and source routes are accepted (0.804042ms)
+✔ static map preview has no signup backend (0.138625ms)
+✔ standalone requests share one upstream read per feed and hold a failed read for a minute (356.830125ms)
+✔ satellite fallback, camera reuse and full-detail imagery (959.864917ms)
+✔ weather radar label states only what is drawn (11.63525ms)
+✔ weather radar follows real Leaflet tiles in real time (8555.220209ms)
+✔ animated assets, river geometries and IBGE coverage (56.05675ms)
+✔ six-hour rise from recorded SGB readings is withheld on gaps, dropouts, erratic series and hidden turns (5.753459ms)
+✔ gauge detail shows the last-hour change, projects from now and stays silent on old, stored or undated reports (16.736417ms)
+✔ every SACE status color keeps its official stage in each basin (2.166083ms)
+✔ seven equally weighted days exclude current level and reject incomplete days (1.993125ms)
+✔ CEMADEN rain gauges are read in one national pass with a token, in UTC (19.54475ms)
+✔ a malformed, implausible or unvalidated CEMADEN reading never passes as a healthy total (337.788458ms)
+✔ a CEMADEN read cut short, with a page missing or far smaller than the last one is never published (842.637625ms)
+✔ a CEMADEN refusal or a failed sign-in is held, honours Retry-After and is never repeated at once (227.478375ms)
+(node:39752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the CEMADEN request refuses redirects, caps the body and identifies itself (19.719958ms)
+✔ a day of rain polling through the scheduler stays under 12 requests a minute (8006.007541ms)
+✔ the standalone server never reads CEMADEN, even with an account in its environment (234.424834ms)
+✔ rain panel separates a measured zero, a silent gauge and a set-aside reading (7.033083ms)
+✔ Brazilian warnings name the state when CAP omits the municipality (2.184291ms)
+✔ a Brazilian city shows its last water test, the failures and the later tests, and says when there is none (7.373916ms)
+✔ the bundled water tests cover known cities only and carry no address (8.16625ms)
+✔ the rain layer appears only after a first reading, never for the US and never from a late feed (897.7615ms)
+✔ scheduled and unconfirmed interruptions never become Copel incident markers (2.173333ms)
+✔ country lookup uses hosting geolocation only and never caches the hint (0.607375ms)
+✔ Census city search spans all 50 states and DC (9.394708ms)
+✔ US NOAA measurements reject stale stages and preserve official flood status (1.976667ms)
+✔ country choices isolate all startup assets and polling endpoints (66.732958ms)
+✔ Civil Defense ignores repeated coordinates and rejects incomplete downloads (3.035667ms)
+✔ alert geometry is transmitted without rounding or missing vertices (4.025292ms)
+✔ compact and legacy public alert responses coexist for open tabs (281.285583ms)
+✔ every artwork keeps an icon at a shared map position and edges (6.050791ms)
+✔ tornado watches and warnings remain separate from public notices (1.775084ms)
+✔ USGS earthquakes keep listed events within 300 km of the United States, across the antimeridian (4.2085ms)
+✔ an empty, stale, malformed or repeated earthquake list never reads as a quiet day (19.957ms)
+✔ earthquake details give status, significance and the tsunami caveat in both languages (3.332667ms)
+✔ earthquakes are rings sized and stacked by magnitude on one canvas that moves no marker or label (170.151708ms)
+✔ one click opens the largest ring where it is now and leaves icons and double-click zoom alone (37.03625ms)
+✔ the pointer cursor marks a ring only for a free pointer (35.711209ms)
+✔ rings keep their place during a pinch and a click zooms only from a wide view (35.3895ms)
+✔ details of other layers never list earthquakes, and earthquake details list both (34.786167ms)
+✔ earthquakes on both sides of the 180° meridian are drawn without moving other layers (137.952875ms)
+✔ county estimates never sum overlapping feeds or convert missing reports to zero (2.889416ms)
+✔ at local zoom each separated fire retains its location ahead of selected and rare categories (5.095875ms)
+✔ recorded NIFC perimeters join incidents by fire identifier, keep their own dates and stay compact (9.733ms)
+✔ an origin inside a bounding box can still be far outside the fire (2.040042ms)
+✔ perimeter adapter withholds implausible, misplaced and collapsed outlines and skips undated, stale, malformed and duplicate input (300.896917ms)
+✔ a US fire shows its perimeter with a dated label, flags an older outline and never treats a missing one as mapped (2.459708ms)
+✔ the map joins a perimeter to its incident, draws it and renders again once perimeters arrive (45.161375ms)
+✔ the perimeter source gets no trend chart or caption under Sources (1.78025ms)
+✔ river subline counts unique stations in the selected language (2.462833ms)
+✔ every plant type ships a 36-frame transparent sprite (54.471208ms)
+✔ reservoir readings keep their own day and never invent storage (6.454458ms)
+✔ plant lookups reject unsupported countries (0.466333ms)
+✔ map switch sits immediately above the layer list (0.4545ms)
+✔ plant reports rank ahead of capacity, then expire after 48 hours (1.630875ms)
+✔ river feeds recheck stale caches and show gauge counts up to the 24-hour boundary (2.232333ms)
+✔ mobile sheet follows touch motion, snaps both ways and yields to scrolling (2.086583ms)
+✔ RGE separates rural customers before the neighborhood limit, including rural-only towns (1.393792ms)
+✔ outage disk area follows customer share and has no invented denominator (1.337542ms)
+✔ medical equipment counts appear only in large outages and never as people affected (5.271125ms)
+✔ a late file refreshes only the open panel that uses it (3.068875ms)
+✔ CPFL keeps municipalities it spells differently and drops mismatched codes (0.990042ms)
+✔ public alerts keep megaphones without painting regions, including when selected (1.790625ms)
+✔ trend charts leave gaps for missed polls and never add half of the US gauges (1.449417ms)
+✔ Sources loads only the selected country's history and renders its chart (1.699458ms)
+✔ transmission registry stays internally consistent and indexes both line ends (3.773667ms)
+✔ hotspots match nearby substations and short lines, never old or distant ones (1.676875ms)
+✔ grid copy never claims that a line is at risk or out of service (0.916916ms)
+✔ US gauge history uses observed feet, preserves gaps and caches by station (2.490834ms)
+✔ US transmission archive serves decodable routes connected at both ends (15.30725ms)
+✔ US wildfire origins compare against bends and exclude old and future points (1.769292ms)
+✔ the archive preserves unknown statuses around Denver and Salt Lake City (8.9685ms)
+✔ regional overlays are country-specific, deduplicable and limited to 69–229 kV (66.01925ms)
+✔ risk sectors are requested by whole one-degree cells in Brazil and leave out addresses and people (2.36925ms)
+✔ risk sectors keep their own date and mark unreadable or cut answers as incomplete (1.726459ms)
+✔ risk labels separate no sectors, still loading and an unavailable source in both languages (1.44825ms)
+✔ bundled risk areas fill São Paulo and the municipalities without SGB sectors (21.977292ms)
+✔ live city and state sources ask only for the fields they show and keep their own grades and dates (3.773875ms)
+✔ a failed risk request is unavailable, waits before a retry and never reads as no sectors (3.779875ms)
+✔ risk areas load on request, in Brazil only, and never feed alerts (3.197875ms)
+✔ INMET warnings keep the newest version, Brasília time and the holes of an area (1.645292ms)
+✔ an unreadable INMET warning reads as incomplete and never as a quiet day (1.32475ms)
+✔ INMET warnings keep the official words in Portuguese and are served to the browser (1.827834ms)
+✔ smoke pictures are asked for by whole day, only once Brazil's afternoon passes are due (1.052291ms)
+✔ the smoke label never reads a gap as clean air (0.903375ms)
+✔ the smoke panel dates the picture on screen, measures its data and keeps the caution (4.266958ms)
+✔ a failed smoke tile stays reported after panning and is replaced only by a better picture (5.613792ms)
+✔ a refresh that fails or hangs backs off, asks with a new address and keeps the good picture (8.571ms)
+✔ an early smoke picture is read again after the tab was hidden, and tiles out of view do not count (4.302042ms)
+✔ every smoke picture has its own address and leaves nothing behind (6.980875ms)
+✔ the newest smoke day follows the clock and is read again while it can still fill in (3.822708ms)
+✔ smoke loads on request, in Brazil only, and never feeds alerts (2.543791ms)
+✔ the bundled mining dams are readable, translated and carry no operator (2.017334ms)
+✔ the dam label always dates the copy and says when it is old or missing (1.041125ms)
+✔ the dam panel keeps its cautions, marks every level, escapes names and stops when removed (2.711625ms)
+✔ mining dams load on request, in Brazil only, and never feed alerts (2.452ms)
+✔ the bundled water loss gives both percentages and keeps the doubtful city out of the order (2.984959ms)
+✔ the bundled regions keep their own order, utilities and title, and the panel follows the map (1.79725ms)
+✔ the cities together lose the same share wherever a shared pipe is counted (2.546041ms)
+✔ a click on the water loss map finds the city under it (2.155ms)
+✔ the water loss panel retries, selects a city, escapes names and stops when removed (3.555916ms)
+✔ water loss loads on request, in Brazil only, and never feeds alerts (2.182125ms)
+✔ US wave forecasts use independent ocean samples and no Brazilian alert thresholds (12.506708ms)
+✔ wave forecast uses the published Navy limits and the highest hour of the next 72 (2.722833ms)
+✔ periods of high waves have a start, an end and a peak, and say when the end is unknown (9.185291ms)
+✔ missing wave data never reads as a calm sea (8.489333ms)
+✔ Civil Defense storm surf alerts are counted apart from the forecast (1.082834ms)
+✔ US high surf alerts keep their official text, times and missing outlines (1.692917ms)
+✔ coastal waves load on request and never feed alerts or email (2.365541ms)
+✔ swell phase follows the forecast offshore, bends toward the coast and leaves gaps without data (400.183125ms)
+✔ US wind profiles keep EIA IDs, annual dates and verified counts distinct (7.157458ms)
+✔ every notice stands beside the last reading before its hour, in both languages (4.235708ms)
+✔ notices link to the bodies that published them and both languages use the same sources (0.565583ms)
+✔ a river bulletin shows its own reading, its forecast and the hour its file was saved (0.198917ms)
+✔ bulletin readings and the sensor series tell the same clock (0.14625ms)
+✔ the hourly table starts and ends at the readings around the climb (0.570917ms)
+✔ a missing reading is never drawn, copied or used for a change (3.184791ms)
+✔ a dot sits where the surveyed bank has the height of the water (0.252542ms)
+✔ no dot in the picture covers another, from phones to wide screens (0.631875ms)
+✔ each page names both peaks, what is missing and what an hour means (0.647708ms)
+✔ both pages are listed, point at each other and carry the map's river page (0.5ms)
+✔ the Muçum gauge panel links to the flood in the language of the map (0.72225ms)
+(node:39754) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Previous alerts unreadable
+Previous alerts unreadable
+Previous alerts unreadable
+Previous alerts unreadable
+History write skipped usfire
+✔ D1 registry covers every feed once even on overlapping cron ticks (4.530417ms)
+✔ duplicate delivery, parser failure, expiry and recovery (2.12225ms)
+✔ a valid warning outlives the 12 hours Civil Defense keeps it in the feed (20.833083ms)
+✔ a warning is kept only from 11 hours 45 minutes and never listed twice (2.509958ms)
+✔ a renewed warning replaces the kept one only for the same area and at least as long (4.109ms)
+✔ an unreadable or missing previous snapshot does not block new warnings (4.137291ms)
+✔ the standalone preview keeps the same warnings and the panel says so (4.010917ms)
+✔ history keeps one count per half hour in a fixed one-day ring (13.040709ms)
+✔ history counts events, not every station or unaffected town (0.173541ms)
+✔ the earthquake poll reads one USGS feed and stores a rolling 24-hour list and day count (5.658208ms)
+✔ perimeter outlines are published without a history count (1.143292ms)
+✔ a slow job cannot publish over its replacement (1.138041ms)
+✔ 2,904 simulated due rows are drained in bounded batches without network access (89.475917ms)
+✔ recurring polls exclude warmup and measure each source separately (24.509375ms)
+✔ only eligible warnings take slots from the oldest jobs (5.770916ms)
+✔ recurring overload accounts for every dispatch within the minute cap (992.476875ms)
+✔ Cloudflare email stays disabled and consumes at most the allocated slots (1.699833ms)
+✔ reserve at most 200 primary and 100 backup attempts across concurrent sends (8.799834ms)
+✔ fall back only on confirmed Cloudflare quota rejection or allocated cycle exhaustion (2.272834ms)
+✔ delayed station snapshots last 24 hours, then expose only the last successful time (1.345833ms)
+✔ rain gauges ship disabled, then poll every five minutes and expire after fifteen (3.735125ms)
+✔ the Worker reads CEMADEN only when the source is enabled and both secrets are set (25.095042ms)
+✔ an edge hit never passes Cloudflare's four-hour browser lifetime to a live feed (0.404875ms)
+(node:39755) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ postal format, missing entries, correct country and prior preview required (38.006541ms)
+✔ mail checks reject malformed addresses and missing or null MX before sending (0.837333ms)
+✔ verification is atomic, encrypted, single use and removable (12.609833ms)
+✔ five failed guesses, expiry, resend rotation and pending cleanup (13.360333ms)
+✔ a stale or failed gauge does not hide a fresh one at flood stage nearby (11.851083ms)
+✔ incident coverage, flood stage, stale readings, opt-in and country isolation (0.89975ms)
+✔ retired public alerts cannot consume quota or send from old queue jobs (9.434459ms)
+✔ retiring public mail preserves active and pending subscriptions and other choices (20.574167ms)
+✔ only a current publication can mail, duplicate deliveries and unsubscribe are safe (8.68225ms)
+✔ US fire mail uses the mapped perimeter with its date and keeps the origin rule without one (4.58325ms)
+✔ a missing, failing or late perimeter snapshot never widens fire mail and one mapped version mails once (16.058375ms)
+✔ a second fire is announced, and a fire at its ceiling does not hide it (31.587208ms)
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+✔ perimeter mail is shared across pages by need and distance and never exceeds its ceilings (8620.495791ms)
+✔ perimeter mail about one fire never delays the origin rule for another (35.255458ms)
+✔ Cloudflare rolling 24-hour and 31-day caps survive concurrency and never spill to backup (42.002209ms)
+✔ pending at quota survives cleanup, sends one link later and requires affirmative confirmation (11.855291ms)
+✔ no alert before activation, no reminder after cancellation, no automatic repeat (29.849916ms)
+✔ an available CEP street coordinate takes priority over a municipal fallback (3.697917ms)
+✔ signup accepts all country topics, including power where reports are currently unavailable (10.899917ms)
+✔ HTML and plain text use the same signup links, keep raw URLs out of view, and escape feed content (7.051667ms)
+✔ only the verified browser can manage topics, without resending or changing address or location (14.08375ms)
+✔ link activation also remembers the browser and replacing a subscription revokes old access (10.259084ms)
+✔ outage mail skips rural reports, generic labels, and distant incidents in the same municipality (0.791459ms)
+✔ legacy Geowatch links keep their path and query on the canonical HTTPS host (1.416333ms)
+✔ app deployments only claim the canonical domain and leave the redirect independent (230.963083ms)
+✔ Cesan notices keep the place, the day and the neighborhoods as published (26.577916ms)
+✔ a district in a Cesan title is reported as a gap, not moved to a municipality (8.617166ms)
+✔ Cesan notices never state a return time that the provider did not give (8.759958ms)
+✔ a changed Cesan format shows up as missing fields (0.2785ms)
+✔ a Cesan title with other words gives no place, day or kind (0.567083ms)
+✔ words outside the usual Cesan text are kept apart, not read as neighborhoods (18.10225ms)
+✔ Cesan status updates inside a list are never neighborhoods (7.903916ms)
+✔ a Cesan list written in another way is not split by guessing (3.829417ms)
+✔ a Cesan notice without the list keeps all its words (1.338292ms)
+✔ an empty Cesan list is an answer and a truncated one is an error (0.565834ms)
+✔ a Cesan notice is requested again only after it changes (11.955625ms)
+ℹ tests 186
+ℹ suites 0
+ℹ pass 186
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22932.1295
+exit code 0
+
+$ python -m unittest discover -s scripts -p test_*.py
+.................................Nothing written: gap after the week of 2016-11-27
+..........Skipping invalid forecast for 3304557 from 2026-08-28T00:00:00Z
+.............................s...........................
+----------------------------------------------------------------------
+Ran 100 tests in 10.630s
+
+OK (skipped=1)
+Frozen: 2026-11-15.json
+Forecasts scored: 0
+Already frozen: 2026-11-15.json
+Forecasts scored: 0
+Frozen: 2026-11-15.json
+Forecasts scored: 0
+Frozen: 2026-12-13.json
+Forecasts scored: 6
+Frozen: 2026-12-27.json
+Forecasts scored: 6
+exit code 0
+
+$ npm run cf:check
+
+> cf:check
+> npm run build && wrangler deploy --dry-run --outdir dist/dry-run
+
+
+> build
+> node scripts/assemble.mjs && bash scripts/build.sh
+
+Built ./dist
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mUSE `cf`, THE CLOUDFLARE CLI[0m
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at [4mhttps://developers.cloudflare.com/cf/[0m
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+✨ Read 3739 files from the assets directory ./dist/public
+Total Upload: 603.45 KiB / gzip: 204.25 KiB
+Your Worker has access to the following bindings:
+Binding                                 Resource         
+env.POLL (geowatch-poll)                Queue            
+env.DB (geowatch)                       D1 Database      
+env.SNAPSHOTS (geowatch-snapshots)      R2 Bucket        
+env.ASSETS                              Assets           
+
+--dry-run: exiting now.
+exit code 0
+
+$ npm run validate
+
+> validate
+> node scripts/validate-artifact.mjs
+
+Artifact is valid ESM and exports default.fetch
+exit code 0
+
+$ node_modules/.bin/wrangler d1 migrations apply geowatch --local
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mUSE `cf`, THE CLOUDFLARE CLI[0m
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at [4mhttps://developers.cloudflare.com/cf/[0m
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+exit code 0
+
+$ python scripts/mucum_levels.py
+2024-04-28T19:30 337 readings, 0 missing
+exit code 0
+
+$ /usr/bin/git diff --exit-code --stat
+exit code 0
+
+uncommitted files after the run: 0
+
+
+The new tests against 16 faults, one at a time, in a copy of this commit. The first and the last line are the copy without a fault.
+
+intact [] []
+CAUGHT levels read after the notice -> ['a dot sits where the surveyed bank has the height of the wat', 'a missing reading is never drawn, copied or used for a chang', 'every notice stands beside the last reading before its hour,']
+CAUGHT INMET hour left in UTC -> ['every notice stands beside the last reading before its hour,']
+CAUGHT missing reading kept as zero -> ['a missing reading is never drawn, copied or used for a chang']
+CAUGHT change column against the wrong hour -> ['a missing reading is never drawn, copied or used for a chang', 'the hourly table starts and ends at the readings around the ']
+CAUGHT bank read at the wrong point -> ['a dot sits where the surveyed bank has the height of the wat']
+CAUGHT dots never step aside -> ['no dot in the picture covers another, from phones to wide sc']
+CAUGHT extension of the warning dropped -> ['notices link to the bodies that published them and both lang']
+CAUGHT old death count -> ['each page names both peaks, what is missing and what an hour']
+CAUGHT estimate shown as a reading -> ['a river bulletin shows its own reading, its forecast and the']
+CAUGHT language links swapped -> ['both pages are listed, point at each other and carry the map']
+CAUGHT page out of the river guide -> ['both pages are listed, point at each other and carry the map']
+CAUGHT gauge link in the wrong language -> ['the Muçum gauge panel links to the flood in the language of ']
+CAUGHT missing reading dropped -> ['test_a_missing_reading_stays_missing']
+CAUGHT zero read as missing -> ['test_a_zero_is_a_reading']
+CAUGHT repeated hour accepted -> ['test_an_answer_that_cannot_be_trusted_stops_the_script']
+CAUGHT lowest after the peak -> ['test_the_series_runs_from_the_lowest_reading_to_the_highest']
+restored [] []
+
+
+Real-browser checks of both pages, run against this build with Playwright. The scripts are not part of the pull request.
+
+== chromium
+ok   opens at the peak  [{"lv":"25.57 m","when":"May 2, 2024, 07:30","stage":"7.57 m above flood stage","latest":"May 2, 03:48 Geological Survey River bulletin. 23.77 m at 02:00, rising again","v":336,"dots":19,"lines":84}]
+     focus order brand > Rivers now > Português > count of August 19,  > play > time
+ok   Home goes to the first reading, no notice  [{"lv":"2.34 m","when":"Apr 28, 2024, 19:30","stage":"15.66 m below flood stage","latest":"","v":0,"dots":0,"lines":0}]
+ok   PageUp moves six hours  [Apr 29, 2024, 01:30]
+ok   arrow moves 15 minutes  [Apr 29, 2024, 01:45]
+ok   does not pass the start  [0]
+ok   End goes to the peak
+ok   slider speaks  [May 2, 2024, 07:30, 25.57 m, 7.57 m above flood stage]
+ok   console clean
+ok   click at 10 m  [10.12 m]
+ok   drag to 18 m  [18.45 m May 1, 2024, 12:45]
+ok   every dot opens its own notice  [19 of 19 ]
+ok   slider click lands mid  [168]
+ok   every dot opens its own notice at 390  [19]
+ok   every dot opens its own notice at 768  [19]
+ok   plays from the start  [47]
+ok   pause holds  [48]
+ok   button label
+ok   resumes from there
+ok   stops at the peak
+ok   console clean
+ok   reduced motion steps  [24]
+ok   tap on the slider  [98 29 abr 2024, 20:00]
+ok   tap on the water  [14,40 m]
+      30 abr, 16:42 Serviço Geológico Boletim do rio. 11,56 m às 14:00, provavelmente 15,24 m até as 18:00
+ok   Tokyo reads Muçum hours  [May 2, 2024, 07:30]
+ok   language link  [http://127.0.0.1:5391/br/river-levels/mucum-2024]
+ok   Portuguese  [{"lv":"25,57 m","when":"2 mai 2024, 07:30","stage":"7,57 m acima da cota de inundação","latest":"2 mai, 03:48 Serviço Geológico Boletim do rio. 23,77 m às 02:00, voltando a subir","v":336,"dots":19,"lines":84}]
+ok   reload
+ok   back  [http://127.0.0.1:5391/river-levels/mucum-2024]
+     Rivers now from English: http://127.0.0.1:5391/br/river-levels en-US | Nível dos rios e risco de enchentes | Brasil | Geowatch | Geowatch 🇧🇷 BR EN Alerts Power plants Grid Layers Hide all Wildfires Hotspots · 24h River levels 281 river gauges Power outages 8 utilities Public alerts Chec
+ok   no JS keeps the table
+ok   script missing: control hidden, picture stays
+chromium all passed
+ok   at each of the 337 readings only notices published by then are drawn, and the line below names the last one 
+ok   a swipe over the bank on a phone scrolls the page and leaves the time alone 292 336
+
+== webkit
+ok   opens at the peak  [{"lv":"25.57 m","when":"May 2, 2024, 07:30","stage":"7.57 m above flood stage","latest":"May 2, 03:48 Geological Survey River bulletin. 23.77 m at 02:00, rising again","v":336,"dots":19,"lines":84}]
+     focus order brand > Rivers now > Português > count of August 19,  > play > time
+ok   Home goes to the first reading, no notice  [{"lv":"2.34 m","when":"Apr 28, 2024, 19:30","stage":"15.66 m below flood stage","latest":"","v":0,"dots":0,"lines":0}]
+ok   PageUp moves six hours  [Apr 29, 2024, 01:30]
+ok   arrow moves 15 minutes  [Apr 29, 2024, 01:45]
+ok   does not pass the start  [0]
+ok   End goes to the peak
+ok   slider speaks  [May 2, 2024, 07:30, 25.57 m, 7.57 m above flood stage]
+ok   console clean
+ok   click at 10 m  [10.12 m]
+ok   drag to 18 m  [18.45 m May 1, 2024, 12:45]
+ok   every dot opens its own notice  [19 of 19 ]
+ok   slider click lands mid  [168]
+ok   every dot opens its own notice at 390  [19]
+ok   every dot opens its own notice at 768  [19]
+ok   plays from the start  [47]
+ok   pause holds  [48]
+ok   button label
+ok   resumes from there
+ok   stops at the peak
+ok   console clean
+ok   reduced motion steps  [24]
+ok   tap on the slider  [98 29 abr 2024, 20:00]
+ok   tap on the water  [14,40 m]
+      30 abr, 16:42 Serviço Geológico Boletim do rio. 11,56 m às 14:00, provavelmente 15,24 m até as 18:00
+ok   Tokyo reads Muçum hours  [May 2, 2024, 07:30]
+ok   language link  [http://127.0.0.1:5391/br/river-levels/mucum-2024]
+ok   Portuguese  [{"lv":"25,57 m","when":"2 mai 2024, 07:30","stage":"7,57 m acima da cota de inundação","latest":"2 mai, 03:48 Serviço Geológico Boletim do rio. 23,77 m às 02:00, voltando a subir","v":336,"dots":19,"lines":84}]
+ok   reload
+ok   back  [http://127.0.0.1:5391/river-levels/mucum-2024]
+     Rivers now from English: http://127.0.0.1:5391/br/river-levels en-US | Nível dos rios e risco de enchentes | Brasil | Geowatch | Geowatch 🇧🇷 BR EN Alerts Power plants Grid Layers Hide all Wildfires Hotspots · 24h River levels 281 river gauges Power outages 8 utilities Public alerts Defe
+ok   no JS keeps the table
+ok   script missing: control hidden, picture stays
+webkit all passed
+ok   at each of the 337 readings only notices published by then are drawn, and the line below names the last one 
+
+== firefox
+ok   opens at the peak  [{"lv":"25.57 m","when":"May 2, 2024, 07:30","stage":"7.57 m above flood stage","latest":"May 2, 03:48 Geological Survey River bulletin. 23.77 m at 02:00, rising again","v":336,"dots":19,"lines":84}]
+     focus order brand > Rivers now > Português > count of August 19,  > play > time
+ok   Home goes to the first reading, no notice  [{"lv":"2.34 m","when":"Apr 28, 2024, 19:30","stage":"15.66 m below flood stage","latest":"","v":0,"dots":0,"lines":0}]
+ok   PageUp moves six hours  [Apr 29, 2024, 01:30]
+ok   arrow moves 15 minutes  [Apr 29, 2024, 01:45]
+ok   does not pass the start  [0]
+ok   End goes to the peak
+ok   slider speaks  [May 2, 2024, 07:30, 25.57 m, 7.57 m above flood stage]
+ok   console clean
+ok   click at 10 m  [10.12 m]
+ok   drag to 18 m  [18.45 m May 1, 2024, 12:45]
+ok   every dot opens its own notice  [19 of 19 ]
+ok   slider click lands mid  [168]
+ok   every dot opens its own notice at 390  [19]
+ok   every dot opens its own notice at 768  [19]
+ok   plays from the start  [48]
+ok   pause holds  [48]
+ok   button label
+ok   resumes from there
+ok   stops at the peak
+ok   console clean
+ok   reduced motion steps  [24]
+ok   Tokyo reads Muçum hours  [May 2, 2024, 07:30]
+ok   language link  [http://127.0.0.1:5391/br/river-levels/mucum-2024]
+ok   Portuguese  [{"lv":"25,57 m","when":"2 mai 2024, 07:30","stage":"7,57 m acima da cota de inundação","latest":"2 mai, 03:48 Serviço Geológico Boletim do rio. 23,77 m às 02:00, voltando a subir","v":336,"dots":19,"lines":84}]
+ok   reload
+ok   back  [http://127.0.0.1:5391/river-levels/mucum-2024]
+     Rivers now from English: http://127.0.0.1:5391/br/river-levels en-US | Nível dos rios e risco de enchentes | Brasil | Geowatch | Geowatch 🇧🇷 BR EN Alerts Power plants Grid Layers Hide all Wildfires Hotspots · 24h River levels 281 river gauges Power outages 8 utilities Public alerts Defe
+ok   no JS keeps the table
+ok   script missing: control hidden, picture stays
+firefox all passed
+ok   at each of the 337 readings only notices published by then are drawn, and the line below names the last one 
+
+== sideways scroll and console, chromium
+en 320 {"sw":320,"w":320,"h":4781} 
+en 390 {"sw":390,"w":390,"h":4083} 
+en 768 {"sw":768,"w":768,"h":3063} 
+en 1280 {"sw":1280,"w":1280,"h":2346} 
+en 1600 {"sw":1600,"w":1600,"h":2349} 
+pt 320 {"sw":320,"w":320,"h":5468} 
+pt 390 {"sw":390,"w":390,"h":4356} 
+pt 768 {"sw":768,"w":768,"h":3178} 
+pt 1280 {"sw":1280,"w":1280,"h":2453} 
+pt 1600 {"sw":1600,"w":1600,"h":2456} 
+
+== dots and labels, chromium
+320 | near: 05-01T07:39o / 05-01T03:52o 8.4px | centre covered: - | under a label: - | labels: -
+340 | near: 05-01T07:39o / 05-01T03:52o 9.0px | centre covered: - | under a label: - | labels: -
+360 | near: 05-02T01:12* / 05-02T03:48o 7.9px; 05-01T07:39o / 05-01T03:52o 8.5px | centre covered: - | under a label: - | labels: -
+390 | near: 05-02T01:12* / 05-02T03:48o 8.6px | centre covered: - | under a label: - | labels: -
+430 | near: - | centre covered: - | under a label: - | labels: -
+520 | near: - | centre covered: - | under a label: - | labels: -
+599 | near: - | centre covered: - | under a label: - | labels: -
+600 | near: 05-02T01:12* / 05-02T03:48o 8.8px; 04-30T10:12* / 04-30T11:49o 8.5px; 04-30T21:52o / 05-01T07:39o 8.5px | centre covered: - | under a label: - | labels: -
+700 | near: - | centre covered: - | under a label: - | labels: -
+768 | near: - | centre covered: - | under a label: - | labels: -
+899 | near: - | centre covered: - | under a label: - | labels: -
+900 | near: 04-30T10:12* / 04-30T11:49o 8.4px | centre covered: - | under a label: - | labels: -
+1024 | near: - | centre covered: - | under a label: - | labels: -
+1229 | near: - | centre covered: - | under a label: - | labels: -
+1230 | near: 04-30T10:12* / 04-30T11:49o 8.9px | centre covered: - | under a label: - | labels: -
+1280 | near: - | centre covered: - | under a label: - | labels: -
+1600 | near: - | centre covered: - | under a label: - | labels: -
+/river-levels/mucum-2024 17 widths, covered dots in total: 0
+320 | near: 05-01T07:39o / 05-01T03:52o 8.4px | centre covered: - | under a label: - | labels: -
+340 | near: 05-01T07:39o / 05-01T03:52o 9.0px | centre covered: - | under a label: - | labels: -
+360 | near: 05-02T01:12* / 05-02T03:48o 7.9px; 05-01T07:39o / 05-01T03:52o 8.5px | centre covered: - | under a label: - | labels: -
+390 | near: 05-02T01:12* / 05-02T03:48o 8.6px | centre covered: - | under a label: - | labels: -
+430 | near: - | centre covered: - | under a label: - | labels: -
+520 | near: - | centre covered: - | under a label: - | labels: -
+599 | near: - | centre covered: - | under a label: - | labels: -
+600 | near: 05-02T01:12* / 05-02T03:48o 8.8px; 04-30T10:12* / 04-30T11:49o 8.5px; 04-30T21:52o / 05-01T07:39o 8.5px | centre covered: - | under a label: - | labels: -
+700 | near: - | centre covered: - | under a label: - | labels: -
+768 | near: - | centre covered: - | under a label: - | labels: -
+899 | near: - | centre covered: - | under a label: - | labels: -
+900 | near: 04-30T10:12* / 04-30T11:49o 8.4px | centre covered: - | under a label: - | labels: -
+1024 | near: - | centre covered: - | under a label: - | labels: -
+1229 | near: - | centre covered: - | under a label: - | labels: -
+1230 | near: 04-30T10:12* / 04-30T11:49o 8.9px | centre covered: - | under a label: - | labels: -
+1280 | near: - | centre covered: - | under a label: - | labels: -
+1600 | near: - | centre covered: - | under a label: - | labels: -
+/br/river-levels/mucum-2024 17 widths, covered dots in total: 0
+
+== gauge panel, chromium
+pt results: [ 'BUTTON:Muçum, RS', 'LI:A enchente de 2024 em Muçum, hora a hora' ]
+pt gauges 2
+pt gauge 0 links 1 [ 'A enchente de 2024, hora a hora' ]
+  -> http://127.0.0.1:5391/br/river-levels/mucum-2024 A enchente de 2024 em Muçum, hora a hora
+  back http://127.0.0.1:5391/br 
+en results: [ 'BUTTON:Muçum, RS', 'LI:A enchente de 2024 em Muçum, hora a hora' ]
+en gauges 2
+en gauge 0 links 1 [ 'The 2024 flood, hour by hour' ]
+  -> http://127.0.0.1:5391/river-levels/mucum-2024 The 2024 flood at Muçum, hour by hour
+  back http://127.0.0.1:5391/br 
+
+== dots and labels, webkit
+320 | near: 05-01T07:39o / 05-01T03:52o 8.4px | centre covered: - | under a label: - | labels: -
+340 | near: 05-01T07:39o / 05-01T03:52o 9.0px | centre covered: - | under a label: - | labels: -
+360 | near: 05-02T01:12* / 05-02T03:48o 7.9px; 05-01T07:39o / 05-01T03:52o 8.5px | centre covered: - | under a label: - | labels: -
+390 | near: 05-02T01:12* / 05-02T03:48o 8.6px | centre covered: - | under a label: - | labels: -
+430 | near: - | centre covered: - | under a label: - | labels: -
+520 | near: - | centre covered: - | under a label: - | labels: -
+599 | near: - | centre covered: - | under a label: - | labels: -
+600 | near: 05-02T01:12* / 05-02T03:48o 8.8px; 04-30T10:12* / 04-30T11:49o 8.5px; 04-30T21:52o / 05-01T07:39o 8.5px | centre covered: - | under a label: - | labels: -
+700 | near: - | centre covered: - | under a label: - | labels: -
+768 | near: - | centre covered: - | under a label: - | labels: -
+899 | near: - | centre covered: - | under a label: - | labels: -
+900 | near: 04-30T10:12* / 04-30T11:49o 8.4px | centre covered: - | under a label: - | labels: -
+1024 | near: - | centre covered: - | under a label: - | labels: -
+1229 | near: - | centre covered: - | under a label: - | labels: -
+1230 | near: 04-30T10:12* / 04-30T11:49o 8.9px | centre covered: - | under a label: - | labels: -
+1280 | near: - | centre covered: - | under a label: - | labels: -
+1600 | near: - | centre covered: - | under a label: - | labels: -
+/river-levels/mucum-2024 17 widths, covered dots in total: 0
+320 | near: 05-01T07:39o / 05-01T03:52o 8.4px | centre covered: - | under a label: - | labels: -
+340 | near: 05-01T07:39o / 05-01T03:52o 9.0px | centre covered: - | under a label: - | labels: -
+360 | near: 05-02T01:12* / 05-02T03:48o 7.9px; 05-01T07:39o / 05-01T03:52o 8.5px | centre covered: - | under a label: - | labels: -
+390 | near: 05-02T01:12* / 05-02T03:48o 8.6px | centre covered: - | under a label: - | labels: -
+430 | near: - | centre covered: - | under a label: - | labels: -
+520 | near: - | centre covered: - | under a label: - | labels: -
+599 | near: - | centre covered: - | under a label: - | labels: -
+600 | near: 05-02T01:12* / 05-02T03:48o 8.8px; 04-30T10:12* / 04-30T11:49o 8.5px; 04-30T21:52o / 05-01T07:39o 8.5px | centre covered: - | under a label: - | labels: -
+700 | near: - | centre covered: - | under a label: - | labels: -
+768 | near: - | centre covered: - | under a label: - | labels: -
+899 | near: - | centre covered: - | under a label: - | labels: -
+900 | near: 04-30T10:12* / 04-30T11:49o 8.4px | centre covered: - | under a label: - | labels: -
+1024 | near: - | centre covered: - | under a label: - | labels: -
+1229 | near: - | centre covered: - | under a label: - | labels: -
+1230 | near: 04-30T10:12* / 04-30T11:49o 8.9px | centre covered: - | under a label: - | labels: -
+1280 | near: - | centre covered: - | under a label: - | labels: -
+1600 | near: - | centre covered: - | under a label: - | labels: -
+/br/river-levels/mucum-2024 17 widths, covered dots in total: 0
+
+== dots and labels, firefox
+320 | near: 05-01T07:39o / 05-01T03:52o 8.4px | centre covered: - | under a label: - | labels: -
+340 | near: 05-01T07:39o / 05-01T03:52o 9.0px | centre covered: - | under a label: - | labels: -
+360 | near: 05-02T01:12* / 05-02T03:48o 7.9px; 05-01T07:39o / 05-01T03:52o 8.6px | centre covered: - | under a label: - | labels: -
+390 | near: 05-02T01:12* / 05-02T03:48o 8.6px | centre covered: - | under a label: - | labels: -
+430 | near: - | centre covered: - | under a label: - | labels: -
+520 | near: - | centre covered: - | under a label: - | labels: -
+599 | near: - | centre covered: - | under a label: - | labels: -
+600 | near: 05-02T01:12* / 05-02T03:48o 8.8px; 04-30T10:12* / 04-30T11:49o 8.5px; 04-30T21:52o / 05-01T07:39o 8.5px | centre covered: - | under a label: - | labels: -
+700 | near: - | centre covered: - | under a label: - | labels: -
+768 | near: - | centre covered: - | under a label: - | labels: -
+899 | near: - | centre covered: - | under a label: - | labels: -
+900 | near: 04-30T10:12* / 04-30T11:49o 8.4px | centre covered: - | under a label: - | labels: -
+1024 | near: - | centre covered: - | under a label: - | labels: -
+1229 | near: - | centre covered: - | under a label: - | labels: -
+1230 | near: 04-30T10:12* / 04-30T11:49o 8.9px | centre covered: - | under a label: - | labels: -
+1280 | near: - | centre covered: - | under a label: - | labels: -
+1600 | near: - | centre covered: - | under a label: - | labels: -
+/river-levels/mucum-2024 17 widths, covered dots in total: 0
+320 | near: 05-01T07:39o / 05-01T03:52o 8.4px | centre covered: - | under a label: - | labels: -
+340 | near: 05-01T07:39o / 05-01T03:52o 9.0px | centre covered: - | under a label: - | labels: -
+360 | near: 05-02T01:12* / 05-02T03:48o 7.9px; 05-01T07:39o / 05-01T03:52o 8.6px | centre covered: - | under a label: - | labels: -
+390 | near: 05-02T01:12* / 05-02T03:48o 8.6px | centre covered: - | under a label: - | labels: -
+430 | near: - | centre covered: - | under a label: - | labels: -
+520 | near: - | centre covered: - | under a label: - | labels: -
+599 | near: - | centre covered: - | under a label: - | labels: -
+600 | near: 05-02T01:12* / 05-02T03:48o 8.8px; 04-30T10:12* / 04-30T11:49o 8.5px; 04-30T21:52o / 05-01T07:39o 8.5px | centre covered: - | under a label: - | labels: -
+700 | near: - | centre covered: - | under a label: - | labels: -
+768 | near: - | centre covered: - | under a label: - | labels: -
+899 | near: - | centre covered: - | under a label: - | labels: -
+900 | near: 04-30T10:12* / 04-30T11:49o 8.4px | centre covered: - | under a label: - | labels: -
+1024 | near: - | centre covered: - | under a label: - | labels: -
+1229 | near: - | centre covered: - | under a label: - | labels: -
+1230 | near: 04-30T10:12* / 04-30T11:49o 8.9px | centre covered: - | under a label: - | labels: -
+1280 | near: - | centre covered: - | under a label: - | labels: -
+1600 | near: - | centre covered: - | under a label: - | labels: -
+/br/river-levels/mucum-2024 17 widths, covered dots in total: 0
