@@ -1,0 +1,46 @@
+Geowatch, branch link-civil-defense-addresses, commit ceb5d40fdb4b2afa1fb0867b325ea4feff9d7885
+Base: origin/main 46709113a15d34b0147bf7f7f35b5054dd0f0827
+2026-12-31, macOS 27.3.1, node v24.13.0
+
+$ npm test
+ℹ tests 203
+ℹ pass 203
+ℹ fail 0
+-> exit 0
+
+$ npm run cf:check
+--dry-run: exiting now.
+-> exit 0
+
+$ python3 -I .github/community.py "$(git merge-base origin/main HEAD)"
+Community checks passed.
+-> exit 0
+
+The function of the page on every message of the archive (observations branch, b4798e2)
+{
+  n: 907,
+  withLink: 131,
+  links: 387,
+  plain: 776,
+  changed: 0,
+  to: {
+    'https://bit.ly/2W1BZxy': 125,
+    'http://www.defesacivil.pr.gov.br/Pagina/Significado-das-cores-dos-alertas': 131,
+    'https://www.defesacivil.pr.gov.br/alertas-vigentes': 125,
+    'https://www.defesacivil.pr.gov.br/': 6
+  },
+  by: { 'Defesa Civil Estadual do Paraná': 131 }
+}
+-> exit 0
+
+Three clicks and one Enter on the links. The addresses were answered by the test, not by the real site
+chromium 3 links; alert still open: true [["https://bit.ly/2W1BZxy","no referrer"],["http://www.defesacivil.pr.gov.br/Pagina/Significado-das-cores-dos-alertas","no referrer"],["https://www.defesacivil.pr.gov.br/alertas-vigentes","no referrer"],["https://bit.ly/2W1BZxy","no referrer"]] page errors []
+webkit 3 links; alert still open: true [["https://bit.ly/2W1BZxy","no referrer"],["http://www.defesacivil.pr.gov.br/Pagina/Significado-das-cores-dos-alertas","no referrer"],["https://www.defesacivil.pr.gov.br/alertas-vigentes","no referrer"],["https://bit.ly/2W1BZxy","no referrer"]] page errors []
+firefox 3 links; alert still open: true [["https://bit.ly/2W1BZxy","no referrer"],["http://www.defesacivil.pr.gov.br/Pagina/Significado-das-cores-dos-alertas","no referrer"],["https://www.defesacivil.pr.gov.br/alertas-vigentes","no referrer"],["https://bit.ly/2W1BZxy","no referrer"]] page errors []
+-> exit 0
+
+Faults put in on purpose, one at a time. The instruction test failed each time
+- the instruction escaped without links
+- text around the links not escaped
+- any scheme accepted
+- punctuation kept inside the link
