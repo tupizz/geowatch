@@ -1,0 +1,79 @@
+commit c144257d10ca584154402382e7ae3175f37ab5c4 on heat-feed, 2026-12-31T18:25:05Z, node v24.13.0
+tree clean: yes
+
+$ npm test
+✔ words outside the usual Cesan text are kept apart, not read as neighborhoods (37.563958ms)
+✔ Cesan status updates inside a list are never neighborhoods (20.383708ms)
+✔ a Cesan list written in another way is not split by guessing (4.485167ms)
+✔ a Cesan notice without the list keeps all its words (22.565042ms)
+✔ an empty Cesan list is an answer and a truncated one is an error (0.602875ms)
+✔ a Cesan notice is requested again only after it changes (20.934ms)
+ℹ tests 208
+ℹ suites 0
+ℹ pass 208
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27550.342041
+exit 0
+
+$ npm run validate
+> node scripts/validate-artifact.mjs
+
+Artifact is valid ESM and exports default.fetch
+exit 0
+
+$ npm run cf:check
+Your Worker has access to the following bindings:
+Binding                                 Resource         
+env.POLL (geowatch-poll)                Queue            
+env.DB (geowatch)                       D1 Database      
+env.SNAPSHOTS (geowatch-snapshots)      R2 Bucket        
+env.ASSETS                              Assets           
+
+--dry-run: exiting now.
+exit 0
+
+$ npm run seo:check
+
+> seo:check
+> node scripts/assemble.mjs && node scripts/search/audit.mjs
+
+Search audit passed for 3554 pages with unique metadata and reachable canonical URLs.
+exit 0
+
+$ /Users/tadeutupinamba/work/tadeu/tokens4humanity/venv-community-river/bin/python -I .github/community.py 46709113a15d34b0147bf7f7f35b5054dd0f0827
+Community checks passed.
+exit 0
+
+$ npx wrangler d1 migrations apply geowatch --local --persist-to /tmp/heat-d1.EtHI | grep -c ✅
+
+78
+exit 0
+
+$ npx wrangler d1 execute geowatch --local --persist-to /tmp/heat-d1.EtHI --command "SELECT id,interval_s,max_age_s,enabled FROM sources WHERE id='heat'" | grep -E 'id|interval|max_age|enabled|success'
+🚣 1 command executed successfully.
+        "id": "heat",
+        "interval_s": 10800,
+        "max_age_s": 86400,
+        "enabled": 1
+    "success": true,
+exit 0
+
+$ cd scripts && python3 -m unittest test_heat_br
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.072s
+
+OK
+exit 0
+
+tree clean after the checks: yes
+
+$ python3 -m unittest discover -s scripts -p 'test_*.py'
+Ran 167 tests in 41.407s
+OK (skipped=1)
+exit 0
+
+commit c144257d10ca584154402382e7ae3175f37ab5c4, tree clean at the end: yes
