@@ -1,0 +1,1059 @@
+Heat view, final checks. Branch heat-view, commit 625222b, on top of heat-feed c144257d10ca584154402382e7ae3175f37ab5c4.
+2026-12-31, 20:19 to 20:40 -03, macOS, Node v24.13.0. The machine was very busy with other work: a load of 35 to 130.
+Forecast: the one live national read of the feed stage, 31 Dec 2026, 14:42 BRT. No live Open-Meteo reading was made for these checks.
+Clock: the pages of check.cjs, states.cjs, findings.cjs, screens.cjs and measure.cjs start at 18:00 BRT, because after 18:42 that forecast is late. The clock runs from there.
+The exceptions: findings.cjs reads the sentence about Rio de Janeiro also at 09:10, 16:20, 18:20 and 23:50, and its check of 70 minutes without INMET uses the real clock. later.cjs starts at 18:05 and moves the clock of the page for hours. visit.cjs uses the real clock.
+INMET in those pages: the warnings saved at 15:06, which were byte for byte the same in a live reading at 18:51, and the 18:00 readings of the stations, read live at 18:51 and saved. Only the visit at the end read INMET live.
+The scripts on the branch before the review fixes: review-findings-before.log.
+
+== The new tests before the change they ask for
+Tests of de1ca88 with src/heat.js of 7d2bcbf
+✖ a reading that INMET does not renew leaves the panel when it is over 3 hours old (72.781875ms)
+ℹ pass 25
+ℹ fail 1
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: 2026-12-31T14:05
+Tests of de1ca88 with its src/heat.js, without the check of the age in the panel
+✖ a reading that INMET does not renew leaves the panel when it is over 3 hours old (61.075875ms)
+ℹ pass 25
+ℹ fail 1
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: 2026-12-31T17:01
+Tests of 7467372 with src/heat.js of 0fc71a3
+✖ an INMET answer from hours ago is not one for now, also while INMET is asked again (57.31325ms)
+ℹ pass 26
+ℹ fail 1
+✖ failing tests:
+  TypeError: heat.standing is not a function
+Tests of 9ad28ac with src/heat.js of b6f2ef4
+✖ a forecast that expires while the page sleeps is being read until someone fails (59.074959ms)
+ℹ pass 27
+ℹ fail 1
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Lendo a previsão|Reading the forecast/. Input:
+Tests of 625222b with src/heat.js of 9ad28ac
+✖ an INMET answer from hours ago is not one for now, also while INMET is asked again (71.525083ms)
+ℹ pass 27
+ℹ fail 1
+✖ failing tests:
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /, lido em qua, 30\sdez, 23:20\n/. Input:
+The redraw when the page wakes (0fc71a3) has no unit test, because it needs a page. later.cjs checks it.
+
+== A page left open on 7d2bcbf, before the last six commits. node checks/later.cjs chromium OUT station,sleep,waking,silence
+
+chromium ok   /br/heat: the reading of 18:00 is on the panel at 18:05 
+chromium ok   /br/heat: and still there at 12-31 20:55, while it is under 3 hours old 
+chromium FAIL /br/heat: INMET is silent, and at 12-31 21:01 the reading is gone {"got":"18h","want":""}
+chromium ok   /br/heat: the panel says that INMET does not answer 
+chromium FAIL /br/heat: at 01-01 00:20, on another day, it is not back {"got":"18h","want":""}
+chromium ok   /br/heat: no page errors 
+chromium ok   /heat: the reading of 18:00 is on the panel at 18:05 
+chromium ok   /heat: and still there at 12-31 20:55, while it is under 3 hours old 
+chromium FAIL /heat: INMET is silent, and at 12-31 21:01 the reading is gone {"got":"18:00","want":""}
+chromium ok   /heat: the panel says that INMET does not answer 
+chromium FAIL /heat: at 01-01 00:20, on another day, it is not back {"got":"18:00","want":""}
+chromium ok   /heat: no page errors 
+chromium       01-01 06:05 33° Rio de Janeiro, RJ Muito cuidado às 6h Onda de calor, Grande Perigo INMET, até sáb, 2 jan, 23:59, lido às 18:05 INMET sem resposta Pode haver outro aviso em vigor. Veja no site do INMET Calor perigoso na previsão de hoje Previsão para Rio de Janeiro: pico de 41° à sombra Muito cuidado hoje, até por volta das 22h A previsão erra em média de 2° a 2,5° e mostra menos horas de calor perigoso do que acontecem. 32,5° n
+chromium FAIL after 12 hours asleep, at 01-01 06:05, the reading of the day before is not on the panel {"got":["18h","18h"],"want":["18h",""]}
+chromium FAIL the warning that is still in force says the day of its reading {"got":false,"want":true}
+chromium FAIL nor after opening another region and coming back {"got":"18h","want":""}
+chromium ok   when INMET answers again the new reading appears 
+chromium FAIL at 01-01 06:05, before any answer, the panel is already the one of the new day {"got":[["18h","pico de 42°","18h"],["18h","pico de 42°","18h"]],"want":[["18h","pico de 42°","18h"],["","pico de 41°","6h"]]}
+chromium FAIL /br/heat: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning {"got":[[true,false,false],[true,false,false]],"want":[[true,false,false],[false,true,false]]}
+chromium ok   /br/heat: and INMET without an answer says so 
+chromium FAIL /br/heat#3304557: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning {"got":[[true,false,false],[true,false,false]],"want":[[true,false,false],[false,true,false]]}
+chromium ok   /br/heat#3304557: and INMET without an answer says so 
+chromium FAIL /heat: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning {"got":[[true,false,false],[true,false,false]],"want":[[true,false,false],[false,true,false]]}
+chromium ok   /heat: and INMET without an answer says so 
+chromium FAIL /heat#3304557: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning {"got":[[true,false,false],[true,false,false]],"want":[[true,false,false],[false,true,false]]}
+chromium ok   /heat#3304557: and INMET without an answer says so 
+chromium 13/25
+
+== Community check
+$ ~/work/tadeu/tokens4humanity/venv-community-river/bin/python -I .github/community.py 46709113a15d34b0147bf7f7f35b5054dd0f0827
+Community checks passed.
+exit 0
+
+== npm test
+Search audit passed for 3556 pages with unique metadata and reachable canonical URLs.
+ℹ tests 236
+ℹ pass 236
+ℹ fail 0
+ℹ duration_ms 27437.452208
+exit 0
+Tests of the view:
+✔ the felt temperature matches the published table of the US National Weather Service (0.894666ms)
+✔ every municipality opens the region whose forecast covers it, and an island far away opens none (123.294208ms)
+✔ the hours are those of the clock on the wall in each place (137.956792ms)
+✔ the hours go from the first to the last of 31° or more, across a storm (841.105917ms)
+✔ a peak just after midnight is not told as tonight, and one that is over is told as over (98.219958ms)
+✔ a forecast peak from 37° to just under 39° may reach dangerous heat until the day ends (826.72225ms)
+✔ a forecast peak of 39° or more is told as what the forecast has, before, during and after it (1070.388ms)
+✔ a shared message tells dangerous heat as the panel does (343.322042ms)
+✔ the rest of a night in the west tells dangerous heat in the same two ways (392.477792ms)
+✔ a forecast read just after midnight in Brasília still serves the west, where the day has not ended (112.193875ms)
+✔ the forecast error stands beside the hours, and is larger in the Amazon (80.541958ms)
+✔ no hour that the advice allows is forecast at 31° or more (1587.432875ms)
+✔ the hours to avoid are credited to the Civil Defense only when they are its own (471.05575ms)
+✔ no text gives an hour for 39° or more (2529.924667ms)
+✔ the reader is told which of the four forecasts they are looking at (222.491542ms)
+✔ a forecast that expires while the page sleeps is being read until someone fails (104.963791ms)
+✔ a copy that is short, old or from another model is not shown (268.924541ms)
+✔ an INMET that does not answer never reads as no warning (122.593584ms)
+✔ an INMET answer from hours ago is not one for now, also while INMET is asked again (166.464125ms)
+✔ a warning published ahead is told with its start and never reads as no warning (255.373ms)
+✔ a warning is told with its end by the local clock and the part of the region under it (135.603875ms)
+✔ INMET warnings carry the municipalities they name (0.955625ms)
+✔ a station is shown only while its reading is recent (6.186792ms)
+✔ a reading that INMET does not renew leaves the panel when it is over 3 hours old (86.28325ms)
+✔ the distance of a station is from the city and not the one that INMET gives (0.953458ms)
+✔ a station without possible coordinates is not shown (0.238125ms)
+✔ the alerts of Brazil ask for nothing of the heat view (1.607ms)
+✔ the highlights put a heat wave first and never read silence as no warning (6.467458ms)
+
+The same suite ran twice on b6f2ef4, before the last two commits. The first run, at 19:48 beside the Python tests, ended with 111 of 112. The process of scripts/check.mjs stopped after nine tests, without an error message.
+The crash report of macOS for that moment (node, 19:48:32) says EXC_BAD_ACCESS (SIGSEGV) in v8::internal::ClearStaleLeftTrimmedPointerVisitor::VisitRootPointers, under MarkCompactCollector::CollectGarbage. That is the garbage collector of Node and not a test. The second run passed 235 of 235.
+scripts/check.mjs alone then passed 133 of 133. Beside the Python tests it passed 133, 132 and 133 of 133. The one failure was "weather radar follows real Leaflet tiles in real time", which uses real time.
+Earlier, on 7d2bcbf, that test failed 2 of 8 times here and 2 of 9 on the base commit 4670911 under the same load. This branch does not touch the radar.
+
+== npm run cf:check
+> npm run build && wrangler deploy --dry-run --outdir dist/dry-run
+Built ~/work/tadeu/tokens4humanity/geowatch-heat-view/dist
+✨ Read 3755 files from the assets directory ~/work/tadeu/tokens4humanity/geowatch-heat-view/dist/public
+Total Upload: 622.96 KiB / gzip: 211.20 KiB
+--dry-run: exiting now.
+exit 0
+
+== npm run seo:check
+Search audit passed for 3556 pages with unique metadata and reachable canonical URLs.
+exit 0
+
+== npm run validate
+Artifact is valid ESM and exports default.fetch
+exit 0
+
+== python3 -m unittest discover -s scripts -p 'test_*.py'
+Ran 167 tests in 13.779s
+OK (skipped=1)
+exit 0
+
+== The view in the browser: gestures, keys, links, clocks, widths, distance of the station. The pinch and one finger on the map run only in Chromium. In WebKit and Firefox the hours are dragged with the mouse. node checks/check.cjs
+
+$ node checks/check.cjs chromium
+chromium ok   phone: /br asks for nothing of the heat view 
+chromium ok   phone: /br does not read INMET while the highlights are closed 
+chromium ok   phone: opening the sheet reads INMET once 
+chromium ok   phone: the heat wave comes first in the highlights 
+chromium ok   the row opens the view at its own address 
+chromium ok   it opens on the present hour 
+chromium ok   INMET is not read again for the view 
+chromium ok   the browser does not ask Open-Meteo while the server answers 
+chromium ok   dragged from now to 3h, drifting 90 px up 
+chromium ok   the map, the sheet and the page stay still during the drag 
+chromium ok   a day tab keeps the hour 
+chromium ok   one tap on a bar goes to that hour 
+chromium ok   play moves the hours and pause holds them 
+chromium ok   one finger on the map moves the map and not the hour 
+chromium ok   two fingers zoom in and the hour stays 
+chromium ok   the drawing is in place after the pinch 
+chromium ok   tapping a region opens it, with an address 
+chromium ok   a small town opens under its own name and address 
+chromium ok   and says which city the forecast is for 
+chromium ok   Back closes the region and stays in the view 
+chromium ok   Back again returns to the alerts 
+chromium ok   phone: no page errors 
+chromium ok   a link opens its region 
+chromium ok   in English 
+chromium ok   the station is told with its time and its distance from the city 
+chromium ok   only that station was asked for 
+chromium ok   closing a shared link leaves the country at the same address 
+chromium ok   Rio Branco, AC shows its own clock 
+chromium ok   Tabatinga, AM shows its own clock 
+chromium ok   Manaus, AM shows its own clock 
+chromium ok   Recife, PE shows its own clock 
+chromium ok   Fernando de Noronha has no forecast and no time bar 
+chromium ok   link: no page errors 
+chromium ok   Itaituba, 1 km from the city 
+chromium ok   Corumbá, 108 km from the city 
+chromium ok   São Sebastião da Vargem Alegre, 183 km from its wrong point 
+chromium ok   Cerro Azul, 381 km from its wrong point 
+chromium ok   a station without a latitude 
+chromium ok   desktop: /br asks for nothing of the heat view 
+chromium ok   desktop: /br reads INMET once 
+chromium ok   Enter on the row opens the view 
+chromium ok   keys move by hour, by day and to the ends 
+chromium ok   the list holds every region with a forecast 
+chromium ok   a choice in the list moves the focus to its name 
+chromium ok   Escape closes the region and stays in the view 
+chromium ok   no line gives an hour for 39° or more 
+chromium ok   a narrow window has day tabs 
+chromium ok   leaving removes everything the view drew 
+chromium ok   Back returns to the region that was open 
+chromium ok   desktop: no page errors 
+chromium ok   with reduced motion the hours step whole 
+chromium ok   340 px /br/heat: nothing wider than the screen, cut or overlapping 
+chromium ok   340 px /br/heat#3304557: nothing wider than the screen, cut or overlapping 
+chromium ok   390 px /br/heat#1302603: nothing wider than the screen, cut or overlapping 
+chromium ok   390 px /heat: nothing wider than the screen, cut or overlapping 
+chromium ok   1440 px /br/heat#3304557: nothing wider than the screen, cut or overlapping 
+chromium ok   820 px /br/heat: nothing wider than the screen, cut or overlapping 
+chromium 57/57
+
+$ node checks/check.cjs webkit
+webkit ok   phone: /br asks for nothing of the heat view 
+webkit ok   phone: /br does not read INMET while the highlights are closed 
+webkit ok   phone: opening the sheet reads INMET once 
+webkit ok   phone: the heat wave comes first in the highlights 
+webkit ok   the row opens the view at its own address 
+webkit ok   it opens on the present hour 
+webkit ok   INMET is not read again for the view 
+webkit ok   the browser does not ask Open-Meteo while the server answers 
+webkit ok   dragged from now to 3h, drifting 90 px up 
+webkit ok   the map, the sheet and the page stay still during the drag 
+webkit ok   a day tab keeps the hour 
+webkit ok   one tap on a bar goes to that hour 
+webkit ok   play moves the hours and pause holds them 
+webkit ok   tapping a region opens it, with an address 
+webkit ok   a small town opens under its own name and address 
+webkit ok   and says which city the forecast is for 
+webkit ok   Back closes the region and stays in the view 
+webkit ok   Back again returns to the alerts 
+webkit ok   phone: no page errors 
+webkit ok   a link opens its region 
+webkit ok   in English 
+webkit ok   the station is told with its time and its distance from the city 
+webkit ok   only that station was asked for 
+webkit ok   closing a shared link leaves the country at the same address 
+webkit ok   Rio Branco, AC shows its own clock 
+webkit ok   Tabatinga, AM shows its own clock 
+webkit ok   Manaus, AM shows its own clock 
+webkit ok   Recife, PE shows its own clock 
+webkit ok   Fernando de Noronha has no forecast and no time bar 
+webkit ok   link: no page errors 
+webkit ok   Itaituba, 1 km from the city 
+webkit ok   Corumbá, 108 km from the city 
+webkit ok   São Sebastião da Vargem Alegre, 183 km from its wrong point 
+webkit ok   Cerro Azul, 381 km from its wrong point 
+webkit ok   a station without a latitude 
+webkit ok   desktop: /br asks for nothing of the heat view 
+webkit ok   desktop: /br reads INMET once 
+webkit ok   Enter on the row opens the view 
+webkit ok   keys move by hour, by day and to the ends 
+webkit ok   the list holds every region with a forecast 
+webkit ok   a choice in the list moves the focus to its name 
+webkit ok   Escape closes the region and stays in the view 
+webkit ok   no line gives an hour for 39° or more 
+webkit ok   a narrow window has day tabs 
+webkit ok   leaving removes everything the view drew 
+webkit ok   Back returns to the region that was open 
+webkit ok   desktop: no page errors 
+webkit ok   with reduced motion the hours step whole 
+webkit ok   340 px /br/heat: nothing wider than the screen, cut or overlapping 
+webkit ok   340 px /br/heat#3304557: nothing wider than the screen, cut or overlapping 
+webkit ok   390 px /br/heat#1302603: nothing wider than the screen, cut or overlapping 
+webkit ok   390 px /heat: nothing wider than the screen, cut or overlapping 
+webkit ok   1440 px /br/heat#3304557: nothing wider than the screen, cut or overlapping 
+webkit ok   820 px /br/heat: nothing wider than the screen, cut or overlapping 
+webkit 54/54
+
+$ node checks/check.cjs firefox
+firefox ok   phone: /br asks for nothing of the heat view 
+firefox ok   phone: /br does not read INMET while the highlights are closed 
+firefox ok   phone: opening the sheet reads INMET once 
+firefox ok   phone: the heat wave comes first in the highlights 
+firefox ok   the row opens the view at its own address 
+firefox ok   it opens on the present hour 
+firefox ok   INMET is not read again for the view 
+firefox ok   the browser does not ask Open-Meteo while the server answers 
+firefox ok   dragged from now to 3h, drifting 90 px up 
+firefox ok   the map, the sheet and the page stay still during the drag 
+firefox ok   a day tab keeps the hour 
+firefox ok   one tap on a bar goes to that hour 
+firefox ok   play moves the hours and pause holds them 
+firefox ok   tapping a region opens it, with an address 
+firefox ok   a small town opens under its own name and address 
+firefox ok   and says which city the forecast is for 
+firefox ok   Back closes the region and stays in the view 
+firefox ok   Back again returns to the alerts 
+firefox ok   phone: no page errors 
+firefox ok   a link opens its region 
+firefox ok   in English 
+firefox ok   the station is told with its time and its distance from the city 
+firefox ok   only that station was asked for 
+firefox ok   closing a shared link leaves the country at the same address 
+firefox ok   Rio Branco, AC shows its own clock 
+firefox ok   Tabatinga, AM shows its own clock 
+firefox ok   Manaus, AM shows its own clock 
+firefox ok   Recife, PE shows its own clock 
+firefox ok   Fernando de Noronha has no forecast and no time bar 
+firefox ok   link: no page errors 
+firefox ok   Itaituba, 1 km from the city 
+firefox ok   Corumbá, 108 km from the city 
+firefox ok   São Sebastião da Vargem Alegre, 183 km from its wrong point 
+firefox ok   Cerro Azul, 381 km from its wrong point 
+firefox ok   a station without a latitude 
+firefox ok   desktop: /br asks for nothing of the heat view 
+firefox ok   desktop: /br reads INMET once 
+firefox ok   Enter on the row opens the view 
+firefox ok   keys move by hour, by day and to the ends 
+firefox ok   the list holds every region with a forecast 
+firefox ok   a choice in the list moves the focus to its name 
+firefox ok   Escape closes the region and stays in the view 
+firefox ok   no line gives an hour for 39° or more 
+firefox ok   a narrow window has day tabs 
+firefox ok   leaving removes everything the view drew 
+firefox ok   Back returns to the region that was open 
+firefox ok   desktop: no page errors 
+firefox ok   with reduced motion the hours step whole 
+firefox ok   340 px /br/heat: nothing wider than the screen, cut or overlapping 
+firefox ok   340 px /br/heat#3304557: nothing wider than the screen, cut or overlapping 
+firefox ok   390 px /br/heat#1302603: nothing wider than the screen, cut or overlapping 
+firefox ok   390 px /heat: nothing wider than the screen, cut or overlapping 
+firefox ok   1440 px /br/heat#3304557: nothing wider than the screen, cut or overlapping 
+firefox ok   820 px /br/heat: nothing wider than the screen, cut or overlapping 
+firefox 54/54
+
+== A page left open for hours: the age of a reading and of an INMET answer, and what is asked for again. node checks/later.cjs
+
+$ node checks/later.cjs chromium
+chromium ok   /br/heat: the reading of 18:00 is on the panel at 18:05 
+chromium ok   /br/heat: and still there at 12-31 20:55, while it is under 3 hours old 
+chromium ok   /br/heat: INMET is silent, and at 12-31 21:01 the reading is gone 
+chromium ok   /br/heat: the panel says that INMET does not answer 
+chromium ok   /br/heat: at 01-01 00:20, on another day, it is not back 
+chromium ok   /br/heat: no page errors 
+chromium ok   /heat: the reading of 18:00 is on the panel at 18:05 
+chromium ok   /heat: and still there at 12-31 20:55, while it is under 3 hours old 
+chromium ok   /heat: INMET is silent, and at 12-31 21:01 the reading is gone 
+chromium ok   /heat: the panel says that INMET does not answer 
+chromium ok   /heat: at 01-01 00:20, on another day, it is not back 
+chromium ok   /heat: no page errors 
+chromium       01-01 06:05 33° Rio de Janeiro, RJ Muito cuidado às 6h Onda de calor, Grande Perigo INMET, até sáb, 2 jan, 23:59, lido em qui, 31 dez, 18:05 INMET sem resposta Pode haver outro aviso em vigor. Veja no site do INMET Calor perigoso na previsão de hoje Previsão para Rio de Janeiro: pico de 41° à sombra Muito cuidado hoje, até por volta das 22h A previsão erra em média de 2° a 2,5° e mostra menos horas de calor perigoso do que acont
+chromium ok   after 12 hours asleep, at 01-01 06:05, the reading of the day before is not on the panel 
+chromium ok   the warning that is still in force says the day of its reading 
+chromium ok   nor after opening another region and coming back 
+chromium ok   when INMET answers again the new reading appears 
+chromium ok   at 01-01 06:05, before any answer, the panel is already the one of the new day 
+chromium ok   /br/heat: two days later nothing is said to be missing while it is asked for, and then it is the new one 
+chromium ok   /br/heat: two days later nothing is said to be missing while it is asked for, and then it did not answer 
+chromium ok   /br/heat#3304557: two days later nothing is said to be missing while it is asked for, and then it is the new one 
+chromium ok   /br/heat#3304557: two days later nothing is said to be missing while it is asked for, and then it did not answer 
+chromium ok   /br/heat: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+chromium ok   /br/heat: and INMET without an answer says so 
+chromium ok   /br/heat#3304557: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+chromium ok   /br/heat#3304557: and INMET without an answer says so 
+chromium ok   /heat: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+chromium ok   /heat: and INMET without an answer says so 
+chromium ok   /heat#3304557: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+chromium ok   /heat#3304557: and INMET without an answer says so 
+chromium ok   desktop: INMET warnings are read at the opening and every 15 minutes (at 0, 15, 60 and 120) 
+chromium ok   phone: nothing is asked of INMET while the list is closed 
+chromium ok   phone: nor after 30 minutes 
+chromium ok   phone, list open: INMET warnings are read at the opening and every 15 minutes (at 0, 15, 60 and 120) 
+chromium ok   phone: and no more once the list is closed 
+chromium ok   regions once, server copy and station every 10 minutes, warnings every 15 to 20 (at 0, 60 and 300 minutes) 
+chromium       asked at 0, 60 and 300 minutes: [[1,1,1,1],[1,7,7,4],[1,31,31,16]]
+chromium 35/35
+
+$ node checks/later.cjs webkit
+webkit ok   /br/heat: the reading of 18:00 is on the panel at 18:05 
+webkit ok   /br/heat: and still there at 12-31 20:55, while it is under 3 hours old 
+webkit ok   /br/heat: INMET is silent, and at 12-31 21:01 the reading is gone 
+webkit ok   /br/heat: the panel says that INMET does not answer 
+webkit ok   /br/heat: at 01-01 00:20, on another day, it is not back 
+webkit ok   /br/heat: no page errors 
+webkit ok   /heat: the reading of 18:00 is on the panel at 18:05 
+webkit ok   /heat: and still there at 12-31 20:55, while it is under 3 hours old 
+webkit ok   /heat: INMET is silent, and at 12-31 21:01 the reading is gone 
+webkit ok   /heat: the panel says that INMET does not answer 
+webkit ok   /heat: at 01-01 00:20, on another day, it is not back 
+webkit ok   /heat: no page errors 
+webkit       01-01 06:05 33° Rio de Janeiro, RJ Muito cuidado às 6h Onda de calor, Grande Perigo INMET, até sáb, 2 jan, 23:59, lido em qui, 31 dez, 18:05 INMET sem resposta Pode haver outro aviso em vigor. Veja no site do INMET Calor perigoso na previsão de hoje Previsão para Rio de Janeiro: pico de 41° à sombra Muito cuidado hoje, até por volta das 22h A previsão erra em média de 2° a 2,5° e mostra menos horas de calor perigoso do que acont
+webkit ok   after 12 hours asleep, at 01-01 06:05, the reading of the day before is not on the panel 
+webkit ok   the warning that is still in force says the day of its reading 
+webkit ok   nor after opening another region and coming back 
+webkit ok   when INMET answers again the new reading appears 
+webkit ok   at 01-01 06:05, before any answer, the panel is already the one of the new day 
+webkit ok   /br/heat: two days later nothing is said to be missing while it is asked for, and then it is the new one 
+webkit ok   /br/heat: two days later nothing is said to be missing while it is asked for, and then it did not answer 
+webkit ok   /br/heat#3304557: two days later nothing is said to be missing while it is asked for, and then it is the new one 
+webkit ok   /br/heat#3304557: two days later nothing is said to be missing while it is asked for, and then it did not answer 
+webkit ok   /br/heat: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+webkit ok   /br/heat: and INMET without an answer says so 
+webkit ok   /br/heat#3304557: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+webkit ok   /br/heat#3304557: and INMET without an answer says so 
+webkit ok   /heat: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+webkit ok   /heat: and INMET without an answer says so 
+webkit ok   /heat#3304557: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+webkit ok   /heat#3304557: and INMET without an answer says so 
+webkit ok   desktop: INMET warnings are read at the opening and every 15 minutes (at 0, 15, 60 and 120) 
+webkit ok   phone: nothing is asked of INMET while the list is closed 
+webkit ok   phone: nor after 30 minutes 
+webkit ok   phone, list open: INMET warnings are read at the opening and every 15 minutes (at 0, 15, 60 and 120) 
+webkit ok   phone: and no more once the list is closed 
+webkit ok   regions once, server copy and station every 10 minutes, warnings every 15 to 20 (at 0, 60 and 300 minutes) 
+webkit       asked at 0, 60 and 300 minutes: [[1,1,1,1],[1,7,7,4],[1,31,31,16]]
+webkit 35/35
+
+$ node checks/later.cjs firefox
+firefox ok   /br/heat: the reading of 18:00 is on the panel at 18:05 
+firefox ok   /br/heat: and still there at 12-31 20:55, while it is under 3 hours old 
+firefox ok   /br/heat: INMET is silent, and at 12-31 21:01 the reading is gone 
+firefox ok   /br/heat: the panel says that INMET does not answer 
+firefox ok   /br/heat: at 01-01 00:20, on another day, it is not back 
+firefox ok   /br/heat: no page errors 
+firefox ok   /heat: the reading of 18:00 is on the panel at 18:05 
+firefox ok   /heat: and still there at 12-31 20:55, while it is under 3 hours old 
+firefox ok   /heat: INMET is silent, and at 12-31 21:01 the reading is gone 
+firefox ok   /heat: the panel says that INMET does not answer 
+firefox ok   /heat: at 01-01 00:20, on another day, it is not back 
+firefox ok   /heat: no page errors 
+firefox       01-01 06:05 33° Rio de Janeiro, RJ Muito cuidado às 6h Onda de calor, Grande Perigo INMET, até sáb, 2 jan, 23:59, lido em qui, 31 dez, 18:05 INMET sem resposta Pode haver outro aviso em vigor. Veja no site do INMET Calor perigoso na previsão de hoje Previsão para Rio de Janeiro: pico de 41° à sombra Muito cuidado hoje, até por volta das 22h A previsão erra em média de 2° a 2,5° e mostra menos horas de calor perigoso do que acont
+firefox ok   after 12 hours asleep, at 01-01 06:05, the reading of the day before is not on the panel 
+firefox ok   the warning that is still in force says the day of its reading 
+firefox ok   nor after opening another region and coming back 
+firefox ok   when INMET answers again the new reading appears 
+firefox ok   at 01-01 06:05, before any answer, the panel is already the one of the new day 
+firefox ok   /br/heat: two days later nothing is said to be missing while it is asked for, and then it is the new one 
+firefox ok   /br/heat: two days later nothing is said to be missing while it is asked for, and then it did not answer 
+firefox ok   /br/heat#3304557: two days later nothing is said to be missing while it is asked for, and then it is the new one 
+firefox ok   /br/heat#3304557: two days later nothing is said to be missing while it is asked for, and then it did not answer 
+firefox ok   /br/heat: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+firefox ok   /br/heat: and INMET without an answer says so 
+firefox ok   /br/heat#3304557: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+firefox ok   /br/heat#3304557: and INMET without an answer says so 
+firefox ok   /heat: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+firefox ok   /heat: and INMET without an answer says so 
+firefox ok   /heat#3304557: at 01-01 06:05, before INMET answers, the answer of the day before does not read as no warning 
+firefox ok   /heat#3304557: and INMET without an answer says so 
+firefox ok   desktop: INMET warnings are read at the opening and every 15 minutes (at 0, 15, 60 and 120) 
+firefox ok   phone: nothing is asked of INMET while the list is closed 
+firefox ok   phone: nor after 30 minutes 
+firefox ok   phone, list open: INMET warnings are read at the opening and every 15 minutes (at 0, 15, 60 and 120) 
+firefox ok   phone: and no more once the list is closed 
+firefox ok   regions once, server copy and station every 10 minutes, warnings every 15 to 20 (at 0, 60 and 300 minutes) 
+firefox       asked at 0, 60 and 300 minutes: [[1,1,1,1],[1,7,7,4],[1,31,31,16]]
+firefox 35/35
+
+A first version of this check jumped the clock while an answer was still arriving. In Firefox that ends the request, and the page asks again after 5 or 10 minutes: 11 readings instead of 9. The check now waits for the answers.
+
+== The four states of the forecast and INMET without an answer. node checks/states.cjs
+
+$ node checks/states.cjs chromium
+chromium ok   desktop: a late copy says its age and keeps the national totals 
+chromium ok   and in a region 
+chromium ok   phone: a late copy says its age and keeps the national totals 
+chromium ok   phone: the notice of a late copy is seen without opening the sheet 
+chromium ok   and in a region 
+chromium ok   desktop: without a server copy the device reads the capitals from ICON only 
+chromium ok   it says so and shows no national totals 
+chromium ok   INMET warnings stay 
+chromium ok   a chosen region is read by the device 
+chromium ok   wandering over the map stays within 240 places 
+chromium      places asked by one device: 152
+chromium ok   no page errors 
+chromium ok   phone: without a server copy the device reads the capitals from ICON only 
+chromium ok   it says so and shows no national totals 
+chromium ok   INMET warnings stay 
+chromium ok   a chosen region is read by the device 
+chromium ok   wandering over the map stays within 240 places 
+chromium      places asked by one device: 159
+chromium ok   no page errors 
+chromium ok   desktop: without any forecast the hours are said to be unavailable 
+chromium ok   a region keeps warnings and advice without hours 
+chromium ok   no page errors 
+chromium ok   phone: without any forecast the hours are said to be unavailable 
+chromium ok   a region keeps warnings and advice without hours 
+chromium ok   no page errors 
+chromium ok   INMET down: the highlight says there is no answer 
+chromium ok   INMET down: the country says so and never reads as no warning 
+chromium ok   INMET down: nor does a region 
+chromium ok   no page errors 
+chromium ok   without the map file the panel says so and offers a retry 
+chromium ok   and the retry works 
+chromium 29/29
+
+$ node checks/states.cjs webkit
+webkit ok   desktop: a late copy says its age and keeps the national totals 
+webkit ok   and in a region 
+webkit ok   phone: a late copy says its age and keeps the national totals 
+webkit ok   phone: the notice of a late copy is seen without opening the sheet 
+webkit ok   and in a region 
+webkit ok   desktop: without a server copy the device reads the capitals from ICON only 
+webkit ok   it says so and shows no national totals 
+webkit ok   INMET warnings stay 
+webkit ok   a chosen region is read by the device 
+webkit ok   wandering over the map stays within 240 places 
+webkit      places asked by one device: 152
+webkit ok   no page errors 
+webkit ok   phone: without a server copy the device reads the capitals from ICON only 
+webkit ok   it says so and shows no national totals 
+webkit ok   INMET warnings stay 
+webkit ok   a chosen region is read by the device 
+webkit ok   wandering over the map stays within 240 places 
+webkit      places asked by one device: 159
+webkit ok   no page errors 
+webkit ok   desktop: without any forecast the hours are said to be unavailable 
+webkit ok   a region keeps warnings and advice without hours 
+webkit ok   no page errors 
+webkit ok   phone: without any forecast the hours are said to be unavailable 
+webkit ok   a region keeps warnings and advice without hours 
+webkit ok   no page errors 
+webkit ok   INMET down: the highlight says there is no answer 
+webkit ok   INMET down: the country says so and never reads as no warning 
+webkit ok   INMET down: nor does a region 
+webkit ok   no page errors 
+webkit ok   without the map file the panel says so and offers a retry 
+webkit ok   and the retry works 
+webkit 29/29
+
+$ node checks/states.cjs firefox
+firefox ok   desktop: a late copy says its age and keeps the national totals 
+firefox ok   and in a region 
+firefox ok   phone: a late copy says its age and keeps the national totals 
+firefox ok   phone: the notice of a late copy is seen without opening the sheet 
+firefox ok   and in a region 
+firefox ok   desktop: without a server copy the device reads the capitals from ICON only 
+firefox ok   it says so and shows no national totals 
+firefox ok   INMET warnings stay 
+firefox ok   a chosen region is read by the device 
+firefox ok   wandering over the map stays within 240 places 
+firefox      places asked by one device: 152
+firefox ok   no page errors 
+firefox ok   phone: without a server copy the device reads the capitals from ICON only 
+firefox ok   it says so and shows no national totals 
+firefox ok   INMET warnings stay 
+firefox ok   a chosen region is read by the device 
+firefox ok   wandering over the map stays within 240 places 
+firefox      places asked by one device: 159
+firefox ok   no page errors 
+firefox ok   desktop: without any forecast the hours are said to be unavailable 
+firefox ok   a region keeps warnings and advice without hours 
+firefox ok   no page errors 
+firefox ok   phone: without any forecast the hours are said to be unavailable 
+firefox ok   a region keeps warnings and advice without hours 
+firefox ok   no page errors 
+firefox ok   INMET down: the highlight says there is no answer 
+firefox ok   INMET down: the country says so and never reads as no warning 
+firefox ok   INMET down: nor does a region 
+firefox ok   no page errors 
+firefox ok   without the map file the panel says so and offers a retry 
+firefox ok   and the retry works 
+firefox 29/29
+
+== What the reviews found, and the sentence about dangerous heat in each region. node checks/findings.cjs
+
+$ node checks/findings.cjs chromium
+chromium ok   today: each region says dangerous heat by its own peak (64 have it, 107 may reach it, of 510) 
+chromium ok   tomorrow: each region says dangerous heat by its own peak (73 have it, 147 may reach it, of 510) 
+chromium ok   on Saturday: each region says dangerous heat by its own peak (68 have it, 119 may reach it, of 510) 
+chromium ok   wording: no page errors 
+chromium ok   Rio de Janeiro at 09:10, panel and shared message 
+chromium ok   Rio de Janeiro at 16:20, panel and shared message 
+chromium ok   Rio de Janeiro at 18:20, panel and shared message 
+chromium ok   Rio de Janeiro at 23:50, panel and shared message 
+chromium ok   Rio de Janeiro in English 
+chromium ok   the focus stays on the title of the region when the station answers 
+chromium ok   and on the button Share after another reading of the station 
+chromium ok   closing a region with the keyboard keeps the focus in the panel 
+chromium ok   Enter on an INMET tag of the map opens the warning 
+chromium ok   Space on an INMET tag of the map opens the warning 
+chromium ok   opening the view from the highlights moves the focus to its button 
+chromium ok   keyboard: no page errors 
+chromium ok   1920x1080: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (34 labels) 
+chromium ok   1440x900: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (34 labels) 
+chromium ok   1280x720: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (31 labels) 
+chromium ok   768x1024: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (18 labels) 
+chromium ok   390x844: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (13 labels) 
+chromium ok   390x664: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (9 labels) 
+chromium ok   340x640: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (7 labels) 
+chromium ok   1440x900: each of the 510 regions has its own label when it is open 
+chromium ok   1280x720: each of the 510 regions has its own label when it is open 
+chromium ok   390x844: each of the 510 regions has its own label when it is open 
+chromium ok   390x664: each of the 510 regions has its own label when it is open 
+chromium ok   375x553: each of the 510 regions has its own label when it is open 
+chromium ok   360x560: each of the 510 regions has its own label when it is open 
+chromium ok   340x640: each of the 510 regions has its own label when it is open 
+chromium ok   a city chosen while the regions load is opened 
+chromium ok   and one chosen when they failed is opened after the retry 
+chromium ok   the list finds a municipality that is not the main city of its region 
+chromium ok   and opens it under its own name 
+chromium ok   a warning that starts in some hours is told with its start, in the country and in a region 
+chromium ok   and in the highlights 
+chromium       Onda de calor INMET, Grande Perigo a partir de 31 de dez., 21:00 BRT: 1.964 municípios
+chromium ok   a warning that ended five minutes ago is neither in the panel nor on the map 
+chromium ok   an incomplete list says so beside the warnings that were read 
+chromium ok   and in the highlights 
+chromium       Onda de calor INMET, Grande Perigo: 24 municípios, lista incompleta
+chromium ok   70 minutes without INMET: the country keeps the warning, its hour and the lack of an answer 
+chromium       Onda de calor, Grande Perigo 98 mi de pessoas, até sáb, 2 jan, 23:59, lido às 20:30 Onda de calor, Grande Perigo 709 mil pessoas, até ter, 5 jan, 23:59, lido às 20:30 INMET sem resposta Pode haver outro aviso em vigor. Veja no site do INMET Previsão lida há 6 
+chromium 40/40
+
+$ node checks/findings.cjs webkit
+webkit ok   today: each region says dangerous heat by its own peak (64 have it, 107 may reach it, of 510) 
+webkit ok   tomorrow: each region says dangerous heat by its own peak (73 have it, 147 may reach it, of 510) 
+webkit ok   on Saturday: each region says dangerous heat by its own peak (68 have it, 119 may reach it, of 510) 
+webkit ok   wording: no page errors 
+webkit ok   Rio de Janeiro at 09:10, panel and shared message 
+webkit ok   Rio de Janeiro at 16:20, panel and shared message 
+webkit ok   Rio de Janeiro at 18:20, panel and shared message 
+webkit ok   Rio de Janeiro at 23:50, panel and shared message 
+webkit ok   Rio de Janeiro in English 
+webkit ok   the focus stays on the title of the region when the station answers 
+webkit ok   and on the button Share after another reading of the station 
+webkit ok   closing a region with the keyboard keeps the focus in the panel 
+webkit ok   Enter on an INMET tag of the map opens the warning 
+webkit ok   Space on an INMET tag of the map opens the warning 
+webkit ok   opening the view from the highlights moves the focus to its button 
+webkit ok   keyboard: no page errors 
+webkit ok   1920x1080: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (34 labels) 
+webkit ok   1440x900: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (34 labels) 
+webkit ok   1280x720: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (31 labels) 
+webkit ok   768x1024: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (18 labels) 
+webkit ok   390x844: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (13 labels) 
+webkit ok   390x664: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (9 labels) 
+webkit ok   340x640: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (7 labels) 
+webkit ok   a city chosen while the regions load is opened 
+webkit ok   and one chosen when they failed is opened after the retry 
+webkit ok   the list finds a municipality that is not the main city of its region 
+webkit ok   and opens it under its own name 
+webkit ok   a warning that starts in some hours is told with its start, in the country and in a region 
+webkit ok   and in the highlights 
+webkit       Onda de calor INMET, Grande Perigo a partir de 31 de dez., 21:00 BRT: 1.964 municípios
+webkit ok   a warning that ended five minutes ago is neither in the panel nor on the map 
+webkit ok   an incomplete list says so beside the warnings that were read 
+webkit ok   and in the highlights 
+webkit       Onda de calor INMET, Grande Perigo: 24 municípios, lista incompleta
+webkit 32/32
+
+$ node checks/findings.cjs firefox
+firefox ok   today: each region says dangerous heat by its own peak (64 have it, 107 may reach it, of 510) 
+firefox ok   tomorrow: each region says dangerous heat by its own peak (73 have it, 147 may reach it, of 510) 
+firefox ok   on Saturday: each region says dangerous heat by its own peak (68 have it, 119 may reach it, of 510) 
+firefox ok   wording: no page errors 
+firefox ok   Rio de Janeiro at 09:10, panel and shared message 
+firefox ok   Rio de Janeiro at 16:20, panel and shared message 
+firefox ok   Rio de Janeiro at 18:20, panel and shared message 
+firefox ok   Rio de Janeiro at 23:50, panel and shared message 
+firefox ok   Rio de Janeiro in English 
+firefox ok   the focus stays on the title of the region when the station answers 
+firefox ok   and on the button Share after another reading of the station 
+firefox ok   closing a region with the keyboard keeps the focus in the panel 
+firefox ok   Enter on an INMET tag of the map opens the warning 
+firefox ok   Space on an INMET tag of the map opens the warning 
+firefox ok   opening the view from the highlights moves the focus to its button 
+firefox ok   keyboard: no page errors 
+firefox ok   1920x1080: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (34 labels) 
+firefox ok   1440x900: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (34 labels) 
+firefox ok   1280x720: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (31 labels) 
+firefox ok   768x1024: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (18 labels) 
+firefox ok   390x844: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (13 labels) 
+firefox ok   390x664: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (9 labels) 
+firefox ok   340x640: Rio de Janeiro and São Paulo have their degrees, and no label is over another thing (7 labels) 
+firefox ok   a city chosen while the regions load is opened 
+firefox ok   and one chosen when they failed is opened after the retry 
+firefox ok   the list finds a municipality that is not the main city of its region 
+firefox ok   and opens it under its own name 
+firefox ok   a warning that starts in some hours is told with its start, in the country and in a region 
+firefox ok   and in the highlights 
+firefox       Onda de calor INMET, Grande Perigo a partir de 31 de dez., 21:00 BRT: 1.964 municípios
+firefox ok   a warning that ended five minutes ago is neither in the panel nor on the map 
+firefox ok   an incomplete list says so beside the warnings that were read 
+firefox ok   and in the highlights 
+firefox       Onda de calor INMET, Grande Perigo: 24 municípios, lista incompleta
+firefox 32/32
+
+An independent count of the same forecast (Python, the published formula) gives the same regions:
+day 0 39 or more: 64 37 to 39: 107
+day 1 39 or more: 73 37 to 39: 147
+day 2 39 or more: 68 37 to 39: 119
+
+== Small, low and enlarged screens in the four states. node checks/screens.cjs
+
+$ node checks/screens.cjs chromium
+chromium ok   340x640 fresh, country (map 238 px high, zoom 2.85) 
+chromium ok   340x640 fresh, Rio (map 154 px high) 
+chromium ok   360x560 fresh, country (map 176 px high, zoom 2.35) 
+chromium ok   360x560 fresh, Rio (map 92 px high) 
+chromium ok   340x680 fresh, country (map 278 px high, zoom 3.1) 
+chromium ok   340x680 fresh, Rio (map 194 px high) 
+chromium ok   360x640 fresh, country (map 238 px high, zoom 2.85) 
+chromium ok   360x640 fresh, Rio (map 154 px high) 
+chromium ok   375x553 fresh, country (map 169 px high, zoom 2.28) 
+chromium ok   375x553 fresh, Rio (map 85 px high) 
+chromium ok   390x664 fresh, country (map 262 px high, zoom 3) 
+chromium ok   390x664 fresh, Rio (map 178 px high) 
+chromium ok   390x844 fresh, country (map 422 px high, zoom 3.68) 
+chromium ok   390x844 fresh, Rio (map 306 px high) 
+chromium ok   412x732 fresh, country (map 310 px high, zoom 3.27) 
+chromium ok   412x732 fresh, Rio (map 194 px high) 
+chromium ok   640x360 fresh, country (map 101 px high, zoom 2) 
+chromium ok   640x360 fresh, Rio (map 101 px high) 
+chromium ok   720x450 fresh, country (map 191 px high, zoom 2.49) 
+chromium ok   720x450 fresh, Rio (map 191 px high) 
+chromium ok   667x331 fresh, country (map 72 px high, zoom 2) 
+chromium ok   667x331 fresh, Rio (map 72 px high) 
+chromium ok   844x390 fresh, country (map 262 px high, zoom 2.91) 
+chromium ok   844x390 fresh, Rio (map 262 px high) 
+chromium ok   1280x720 fresh, country (map 588 px high, zoom 4.17) 
+chromium ok   1280x720 fresh, Rio (map 588 px high) 
+chromium ok   1440x900 fresh, country (map 768 px high, zoom 4.59) 
+chromium ok   1440x900 fresh, Rio (map 768 px high) 
+chromium ok   360x640 late, country (map 164 px high, zoom 2.23) 
+chromium ok   360x640 late, Rio (map 154 px high) 
+chromium ok   340x680 late, country (map 204 px high, zoom 2.6) 
+chromium ok   340x680 late, Rio (map 194 px high) 
+chromium ok   360x560 late, country (map 128 px high, zoom 2) 
+chromium ok   360x560 late, Rio (map 92 px high) 
+chromium ok   340x640 late, country (map 164 px high, zoom 2.23) 
+chromium ok   340x640 late, Rio (map 154 px high) 
+chromium ok   390x664 late, country (map 188 px high, zoom 2.46) 
+chromium ok   390x664 late, Rio (map 178 px high) 
+chromium ok   375x553 late, country (map 121 px high, zoom 2) 
+chromium ok   375x553 late, Rio (map 85 px high) 
+chromium ok   412x732 late, country (map 236 px high, zoom 2.83) 
+chromium ok   412x732 late, Rio (map 194 px high) 
+chromium ok   390x844 late, country (map 348 px high, zoom 3.45) 
+chromium ok   390x844 late, Rio (map 306 px high) 
+chromium ok   640x360 late, country (map 101 px high, zoom 2) 
+chromium ok   640x360 late, Rio (map 101 px high) 
+chromium ok   844x390 late, country (map 262 px high, zoom 2.91) 
+chromium ok   844x390 late, Rio (map 262 px high) 
+chromium ok   720x450 late, country (map 191 px high, zoom 2.49) 
+chromium ok   720x450 late, Rio (map 191 px high) 
+chromium ok   667x331 late, country (map 72 px high, zoom 2) 
+chromium ok   667x331 late, Rio (map 72 px high) 
+chromium ok   1280x720 late, country (map 588 px high, zoom 4.17) 
+chromium ok   1280x720 late, Rio (map 588 px high) 
+chromium ok   1440x900 late, country (map 768 px high, zoom 4.59) 
+chromium ok   1440x900 late, Rio (map 768 px high) 
+chromium ok   340x640 own, country (map 186 px high, zoom 2.44) 
+chromium ok   340x640 own, Rio (map 154 px high) 
+chromium ok   360x560 own, country (map 141 px high, zoom 2) 
+chromium ok   360x560 own, Rio (map 92 px high) 
+chromium ok   360x640 own, country (map 186 px high, zoom 2.44) 
+chromium ok   360x640 own, Rio (map 154 px high) 
+chromium ok   340x680 own, country (map 226 px high, zoom 2.76) 
+chromium ok   340x680 own, Rio (map 194 px high) 
+chromium ok   375x553 own, country (map 134 px high, zoom 2) 
+chromium ok   375x553 own, Rio (map 85 px high) 
+chromium ok   390x844 own, country (map 382 px high, zoom 3.6) 
+chromium ok   390x844 own, Rio (map 306 px high) 
+chromium ok   412x732 own, country (map 270 px high, zoom 3.05) 
+chromium ok   412x732 own, Rio (map 194 px high) 
+chromium ok   390x664 own, country (map 210 px high, zoom 2.64) 
+chromium ok   390x664 own, Rio (map 178 px high) 
+chromium ok   640x360 own, country (map 114 px high, zoom 2) 
+chromium ok   640x360 own, Rio (map 101 px high) 
+chromium ok   667x331 own, country (map 85 px high, zoom 2) 
+chromium ok   667x331 own, Rio (map 72 px high) 
+chromium ok   720x450 own, country (map 204 px high, zoom 2.49) 
+chromium ok   720x450 own, Rio (map 191 px high) 
+chromium ok   844x390 own, country (map 275 px high, zoom 2.91) 
+chromium ok   844x390 own, Rio (map 262 px high) 
+chromium ok   1280x720 own, country (map 636 px high, zoom 4.17) 
+chromium ok   1280x720 own, Rio (map 588 px high) 
+chromium ok   1440x900 own, country (map 816 px high, zoom 4.59) 
+chromium ok   1440x900 own, Rio (map 768 px high) 
+chromium ok   340x640 none, country (map 318 px high, zoom 3.13) 
+chromium ok   340x640 none, Rio (map 308 px high) 
+chromium ok   360x560 none, country (map 264 px high, zoom 2.79) 
+chromium ok   360x560 none, Rio (map 228 px high) 
+chromium ok   340x680 none, country (map 358 px high, zoom 3.34) 
+chromium ok   340x680 none, Rio (map 348 px high) 
+chromium ok   360x640 none, country (map 318 px high, zoom 3.13) 
+chromium ok   360x640 none, Rio (map 308 px high) 
+chromium ok   375x553 none, country (map 257 px high, zoom 2.75) 
+chromium ok   375x553 none, Rio (map 221 px high) 
+chromium ok   390x664 none, country (map 342 px high, zoom 3.26) 
+chromium ok   390x664 none, Rio (map 332 px high) 
+chromium ok   390x844 none, country (map 522 px high, zoom 3.68) 
+chromium ok   390x844 none, Rio (map 480 px high) 
+chromium ok   412x732 none, country (map 410 px high, zoom 3.57) 
+chromium ok   412x732 none, Rio (map 368 px high) 
+chromium ok   640x360 none, country (map 201 px high, zoom 2) 
+chromium ok   640x360 none, Rio (map 201 px high) 
+chromium ok   720x450 none, country (map 291 px high, zoom 2.49) 
+chromium ok   720x450 none, Rio (map 291 px high) 
+chromium ok   667x331 none, country (map 172 px high, zoom 2) 
+chromium ok   667x331 none, Rio (map 172 px high) 
+chromium ok   844x390 none, country (map 390 px high, zoom 2.91) 
+chromium ok   844x390 none, Rio (map 390 px high) 
+chromium ok   1280x720 none, country (map 720 px high, zoom 4.17) 
+chromium ok   1280x720 none, Rio (map 720 px high) 
+chromium ok   1440x900 none, country (map 900 px high, zoom 4.59) 
+chromium ok   1440x900 none, Rio (map 900 px high) 
+chromium ok   375x553 turned and back 
+chromium ok   360x640 turned and back 
+chromium ok   844x390 turned and back 
+chromium 115/115
+
+$ node checks/screens.cjs webkit
+webkit ok   340x640 fresh, country (map 238 px high, zoom 2.85) 
+webkit ok   340x640 fresh, Rio (map 154 px high) 
+webkit ok   360x560 fresh, country (map 176 px high, zoom 2.35) 
+webkit ok   360x560 fresh, Rio (map 92 px high) 
+webkit ok   360x640 fresh, country (map 238 px high, zoom 2.85) 
+webkit ok   360x640 fresh, Rio (map 154 px high) 
+webkit ok   340x680 fresh, country (map 278 px high, zoom 3.1) 
+webkit ok   340x680 fresh, Rio (map 194 px high) 
+webkit ok   390x664 fresh, country (map 262 px high, zoom 3) 
+webkit ok   390x664 fresh, Rio (map 178 px high) 
+webkit ok   375x553 fresh, country (map 169 px high, zoom 2.28) 
+webkit ok   375x553 fresh, Rio (map 85 px high) 
+webkit ok   412x732 fresh, country (map 310 px high, zoom 3.27) 
+webkit ok   412x732 fresh, Rio (map 194 px high) 
+webkit ok   390x844 fresh, country (map 422 px high, zoom 3.68) 
+webkit ok   390x844 fresh, Rio (map 306 px high) 
+webkit ok   640x360 fresh, country (map 101 px high, zoom 2) 
+webkit ok   640x360 fresh, Rio (map 101 px high) 
+webkit ok   667x331 fresh, country (map 72 px high, zoom 2) 
+webkit ok   667x331 fresh, Rio (map 72 px high) 
+webkit ok   720x450 fresh, country (map 191 px high, zoom 2.49) 
+webkit ok   720x450 fresh, Rio (map 191 px high) 
+webkit ok   844x390 fresh, country (map 262 px high, zoom 2.91) 
+webkit ok   844x390 fresh, Rio (map 262 px high) 
+webkit ok   1440x900 fresh, country (map 768 px high, zoom 4.59) 
+webkit ok   1440x900 fresh, Rio (map 768 px high) 
+webkit ok   1280x720 fresh, country (map 588 px high, zoom 4.17) 
+webkit ok   1280x720 fresh, Rio (map 588 px high) 
+webkit ok   340x640 late, country (map 164 px high, zoom 2.23) 
+webkit ok   340x640 late, Rio (map 154 px high) 
+webkit ok   340x680 late, country (map 204 px high, zoom 2.6) 
+webkit ok   340x680 late, Rio (map 194 px high) 
+webkit ok   360x560 late, country (map 128 px high, zoom 2) 
+webkit ok   360x560 late, Rio (map 92 px high) 
+webkit ok   360x640 late, country (map 164 px high, zoom 2.23) 
+webkit ok   360x640 late, Rio (map 154 px high) 
+webkit ok   375x553 late, country (map 121 px high, zoom 2) 
+webkit ok   375x553 late, Rio (map 85 px high) 
+webkit ok   390x664 late, country (map 188 px high, zoom 2.46) 
+webkit ok   390x664 late, Rio (map 178 px high) 
+webkit ok   390x844 late, country (map 348 px high, zoom 3.45) 
+webkit ok   390x844 late, Rio (map 306 px high) 
+webkit ok   412x732 late, country (map 236 px high, zoom 2.83) 
+webkit ok   412x732 late, Rio (map 194 px high) 
+webkit ok   640x360 late, country (map 101 px high, zoom 2) 
+webkit ok   640x360 late, Rio (map 101 px high) 
+webkit ok   667x331 late, country (map 72 px high, zoom 2) 
+webkit ok   667x331 late, Rio (map 72 px high) 
+webkit ok   720x450 late, country (map 191 px high, zoom 2.49) 
+webkit ok   720x450 late, Rio (map 191 px high) 
+webkit ok   844x390 late, country (map 262 px high, zoom 2.91) 
+webkit ok   844x390 late, Rio (map 262 px high) 
+webkit ok   1280x720 late, country (map 588 px high, zoom 4.17) 
+webkit ok   1280x720 late, Rio (map 588 px high) 
+webkit ok   1440x900 late, country (map 768 px high, zoom 4.59) 
+webkit ok   1440x900 late, Rio (map 768 px high) 
+webkit ok   340x640 own, country (map 186 px high, zoom 2.44) 
+webkit ok   340x640 own, Rio (map 154 px high) 
+webkit ok   360x560 own, country (map 141 px high, zoom 2) 
+webkit ok   360x560 own, Rio (map 92 px high) 
+webkit ok   360x640 own, country (map 186 px high, zoom 2.44) 
+webkit ok   360x640 own, Rio (map 154 px high) 
+webkit ok   340x680 own, country (map 226 px high, zoom 2.76) 
+webkit ok   340x680 own, Rio (map 194 px high) 
+webkit ok   375x553 own, country (map 134 px high, zoom 2) 
+webkit ok   375x553 own, Rio (map 85 px high) 
+webkit ok   390x664 own, country (map 210 px high, zoom 2.64) 
+webkit ok   390x664 own, Rio (map 178 px high) 
+webkit ok   390x844 own, country (map 382 px high, zoom 3.6) 
+webkit ok   390x844 own, Rio (map 306 px high) 
+webkit ok   412x732 own, country (map 270 px high, zoom 3.05) 
+webkit ok   412x732 own, Rio (map 194 px high) 
+webkit ok   640x360 own, country (map 114 px high, zoom 2) 
+webkit ok   640x360 own, Rio (map 101 px high) 
+webkit ok   667x331 own, country (map 85 px high, zoom 2) 
+webkit ok   667x331 own, Rio (map 72 px high) 
+webkit ok   720x450 own, country (map 204 px high, zoom 2.6) 
+webkit ok   720x450 own, Rio (map 191 px high) 
+webkit ok   844x390 own, country (map 275 px high, zoom 2.91) 
+webkit ok   844x390 own, Rio (map 262 px high) 
+webkit ok   1440x900 own, country (map 816 px high, zoom 4.59) 
+webkit ok   1440x900 own, Rio (map 768 px high) 
+webkit ok   1280x720 own, country (map 636 px high, zoom 4.17) 
+webkit ok   1280x720 own, Rio (map 588 px high) 
+webkit ok   360x640 none, country (map 318 px high, zoom 3.13) 
+webkit ok   360x640 none, Rio (map 308 px high) 
+webkit ok   360x560 none, country (map 264 px high, zoom 2.79) 
+webkit ok   360x560 none, Rio (map 228 px high) 
+webkit ok   340x640 none, country (map 318 px high, zoom 3.13) 
+webkit ok   340x640 none, Rio (map 308 px high) 
+webkit ok   340x680 none, country (map 358 px high, zoom 3.34) 
+webkit ok   340x680 none, Rio (map 348 px high) 
+webkit ok   375x553 none, country (map 257 px high, zoom 2.75) 
+webkit ok   375x553 none, Rio (map 221 px high) 
+webkit ok   390x664 none, country (map 342 px high, zoom 3.26) 
+webkit ok   390x664 none, Rio (map 332 px high) 
+webkit ok   412x732 none, country (map 410 px high, zoom 3.57) 
+webkit ok   412x732 none, Rio (map 368 px high) 
+webkit ok   390x844 none, country (map 522 px high, zoom 3.68) 
+webkit ok   390x844 none, Rio (map 480 px high) 
+webkit ok   640x360 none, country (map 201 px high, zoom 2) 
+webkit ok   640x360 none, Rio (map 201 px high) 
+webkit ok   844x390 none, country (map 390 px high, zoom 2.91) 
+webkit ok   844x390 none, Rio (map 390 px high) 
+webkit ok   667x331 none, country (map 172 px high, zoom 2) 
+webkit ok   667x331 none, Rio (map 172 px high) 
+webkit ok   720x450 none, country (map 291 px high, zoom 2.49) 
+webkit ok   720x450 none, Rio (map 291 px high) 
+webkit ok   1280x720 none, country (map 720 px high, zoom 4.17) 
+webkit ok   1280x720 none, Rio (map 720 px high) 
+webkit ok   1440x900 none, country (map 900 px high, zoom 4.59) 
+webkit ok   1440x900 none, Rio (map 900 px high) 
+webkit ok   375x553 turned and back 
+webkit ok   360x640 turned and back 
+webkit ok   844x390 turned and back 
+webkit 115/115
+
+$ node checks/screens.cjs firefox
+firefox ok   340x640 fresh, country (map 238 px high, zoom 2.85) 
+firefox ok   340x640 fresh, Rio (map 154 px high) 
+firefox ok   340x680 fresh, country (map 278 px high, zoom 3.1) 
+firefox ok   340x680 fresh, Rio (map 194 px high) 
+firefox ok   360x560 fresh, country (map 176 px high, zoom 2.35) 
+firefox ok   360x560 fresh, Rio (map 92 px high) 
+firefox ok   360x640 fresh, country (map 238 px high, zoom 2.85) 
+firefox ok   360x640 fresh, Rio (map 154 px high) 
+firefox ok   390x664 fresh, country (map 262 px high, zoom 3) 
+firefox ok   390x664 fresh, Rio (map 178 px high) 
+firefox ok   375x553 fresh, country (map 169 px high, zoom 2.28) 
+firefox ok   375x553 fresh, Rio (map 85 px high) 
+firefox ok   390x844 fresh, country (map 422 px high, zoom 3.68) 
+firefox ok   390x844 fresh, Rio (map 306 px high) 
+firefox ok   412x732 fresh, country (map 310 px high, zoom 3.27) 
+firefox ok   412x732 fresh, Rio (map 194 px high) 
+firefox ok   667x331 fresh, country (map 72 px high, zoom 2) 
+firefox ok   667x331 fresh, Rio (map 72 px high) 
+firefox ok   640x360 fresh, country (map 101 px high, zoom 2) 
+firefox ok   640x360 fresh, Rio (map 101 px high) 
+firefox ok   720x450 fresh, country (map 191 px high, zoom 2.49) 
+firefox ok   720x450 fresh, Rio (map 191 px high) 
+firefox ok   844x390 fresh, country (map 262 px high, zoom 2.91) 
+firefox ok   844x390 fresh, Rio (map 262 px high) 
+firefox ok   1280x720 fresh, country (map 588 px high, zoom 4.17) 
+firefox ok   1280x720 fresh, Rio (map 588 px high) 
+firefox ok   1440x900 fresh, country (map 768 px high, zoom 4.59) 
+firefox ok   1440x900 fresh, Rio (map 768 px high) 
+firefox ok   340x640 late, country (map 164 px high, zoom 2.23) 
+firefox ok   340x640 late, Rio (map 154 px high) 
+firefox ok   360x560 late, country (map 128 px high, zoom 2) 
+firefox ok   360x560 late, Rio (map 92 px high) 
+firefox ok   360x640 late, country (map 164 px high, zoom 2.23) 
+firefox ok   360x640 late, Rio (map 154 px high) 
+firefox ok   340x680 late, country (map 204 px high, zoom 2.6) 
+firefox ok   340x680 late, Rio (map 194 px high) 
+firefox ok   375x553 late, country (map 121 px high, zoom 2) 
+firefox ok   375x553 late, Rio (map 85 px high) 
+firefox ok   390x664 late, country (map 188 px high, zoom 2.46) 
+firefox ok   390x664 late, Rio (map 178 px high) 
+firefox ok   390x844 late, country (map 348 px high, zoom 3.45) 
+firefox ok   390x844 late, Rio (map 306 px high) 
+firefox ok   412x732 late, country (map 236 px high, zoom 2.83) 
+firefox ok   412x732 late, Rio (map 194 px high) 
+firefox ok   640x360 late, country (map 101 px high, zoom 2) 
+firefox ok   640x360 late, Rio (map 101 px high) 
+firefox ok   844x390 late, country (map 262 px high, zoom 2.91) 
+firefox ok   844x390 late, Rio (map 262 px high) 
+firefox ok   667x331 late, country (map 72 px high, zoom 2) 
+firefox ok   667x331 late, Rio (map 72 px high) 
+firefox ok   720x450 late, country (map 191 px high, zoom 2.49) 
+firefox ok   720x450 late, Rio (map 191 px high) 
+firefox ok   1280x720 late, country (map 588 px high, zoom 4.17) 
+firefox ok   1280x720 late, Rio (map 588 px high) 
+firefox ok   1440x900 late, country (map 768 px high, zoom 4.59) 
+firefox ok   1440x900 late, Rio (map 768 px high) 
+firefox ok   340x640 own, country (map 186 px high, zoom 2.44) 
+firefox ok   340x640 own, Rio (map 154 px high) 
+firefox ok   360x560 own, country (map 141 px high, zoom 2) 
+firefox ok   360x560 own, Rio (map 92 px high) 
+firefox ok   360x640 own, country (map 186 px high, zoom 2.44) 
+firefox ok   360x640 own, Rio (map 154 px high) 
+firefox ok   340x680 own, country (map 226 px high, zoom 2.76) 
+firefox ok   340x680 own, Rio (map 194 px high) 
+firefox ok   375x553 own, country (map 134 px high, zoom 2) 
+firefox ok   375x553 own, Rio (map 85 px high) 
+firefox ok   412x732 own, country (map 270 px high, zoom 3.05) 
+firefox ok   412x732 own, Rio (map 194 px high) 
+firefox ok   390x844 own, country (map 382 px high, zoom 3.6) 
+firefox ok   390x844 own, Rio (map 306 px high) 
+firefox ok   390x664 own, country (map 210 px high, zoom 2.64) 
+firefox ok   390x664 own, Rio (map 178 px high) 
+firefox ok   640x360 own, country (map 114 px high, zoom 2) 
+firefox ok   640x360 own, Rio (map 101 px high) 
+firefox ok   667x331 own, country (map 85 px high, zoom 2) 
+firefox ok   667x331 own, Rio (map 72 px high) 
+firefox ok   844x390 own, country (map 275 px high, zoom 2.91) 
+firefox ok   844x390 own, Rio (map 262 px high) 
+firefox ok   720x450 own, country (map 204 px high, zoom 2.49) 
+firefox ok   720x450 own, Rio (map 191 px high) 
+firefox ok   1280x720 own, country (map 636 px high, zoom 4.17) 
+firefox ok   1280x720 own, Rio (map 588 px high) 
+firefox ok   1440x900 own, country (map 816 px high, zoom 4.59) 
+firefox ok   1440x900 own, Rio (map 768 px high) 
+firefox ok   340x680 none, country (map 358 px high, zoom 3.34) 
+firefox ok   340x680 none, Rio (map 348 px high) 
+firefox ok   340x640 none, country (map 318 px high, zoom 3.13) 
+firefox ok   340x640 none, Rio (map 308 px high) 
+firefox ok   360x640 none, country (map 318 px high, zoom 3.13) 
+firefox ok   360x640 none, Rio (map 308 px high) 
+firefox ok   360x560 none, country (map 264 px high, zoom 2.79) 
+firefox ok   360x560 none, Rio (map 228 px high) 
+firefox ok   375x553 none, country (map 257 px high, zoom 2.75) 
+firefox ok   375x553 none, Rio (map 221 px high) 
+firefox ok   390x844 none, country (map 522 px high, zoom 3.68) 
+firefox ok   390x844 none, Rio (map 480 px high) 
+firefox ok   412x732 none, country (map 410 px high, zoom 3.57) 
+firefox ok   412x732 none, Rio (map 368 px high) 
+firefox ok   390x664 none, country (map 342 px high, zoom 3.26) 
+firefox ok   390x664 none, Rio (map 332 px high) 
+firefox ok   640x360 none, country (map 201 px high, zoom 2) 
+firefox ok   640x360 none, Rio (map 201 px high) 
+firefox ok   667x331 none, country (map 172 px high, zoom 2) 
+firefox ok   667x331 none, Rio (map 172 px high) 
+firefox ok   720x450 none, country (map 291 px high, zoom 2.49) 
+firefox ok   720x450 none, Rio (map 291 px high) 
+firefox ok   844x390 none, country (map 390 px high, zoom 2.91) 
+firefox ok   844x390 none, Rio (map 390 px high) 
+firefox ok   1280x720 none, country (map 720 px high, zoom 4.17) 
+firefox ok   1280x720 none, Rio (map 720 px high) 
+firefox ok   1440x900 none, country (map 900 px high, zoom 4.59) 
+firefox ok   1440x900 none, Rio (map 900 px high) 
+firefox ok   375x553 turned and back 
+firefox ok   360x640 turned and back 
+firefox ok   844x390 turned and back 
+firefox 115/115
+
+== The bundled Worker in local workerd, with the saved Open-Meteo answers, and check.cjs against it. node checks/worker.mjs
+before the first run: /api/heat 503
+scheduler run: {"row":{"records":510,"last_ok":1798759830,"failures":0,"last_error":null},"outside":["api.open-meteo.com","api.open-meteo.com"]}
+after it: /api/heat 200
+chromium 57/57
+
+== The station of four municipalities whose point in src/cities.json is wrong, read live at 18:51
+Pau d'Arco, PA (1505551): station Redenção. INMET says 36 km, from the point of the file it is 794. It also had no reading at 18:00.
+São Sebastião da Vargem Alegre, MG (3164431): station Muriaé. INMET says 25 km, from the point of the file it is 183.
+Cerro Azul, PR (4105201): station Colombo. INMET says 51 km, from the point of the file it is 381.
+Alto Paraíso, PR (4128625): station Itaquiraí. INMET says 38 km, from the point of the file it is 330. It also had no humidity at 18:00.
+None of the four shows a station.
+
+== Speed in Chrome, 390x844, processor at 1/1, 1/4 and 1/6, at 20:32 with a load of 127 to 130. Not a real phone. node checks/measure.cjs (milliseconds, bytes before compression)
+1/1 {"hourChangeFinished":{"median":1.4,"p95":4.4,"max":16.7},"frame":{"median":16.6,"p95":21.3,"max":23.8},"mapMovedRedraw":{"median":5.9,"p95":10.1,"max":10.1}} {"hourAtEnd":22,"mapMoved":false,"pageScrolled":0,"frame":{"median":16.6,"p95":22.4,"max":23.5},"tasksOver50ms":[]}
+1/4 {"hourChangeFinished":{"median":8.3,"p95":16.4,"max":50.6},"frame":{"median":16.8,"p95":22.9,"max":55.3},"mapMovedRedraw":{"median":39.7,"p95":61.9,"max":61.9}} {"hourAtEnd":22,"mapMoved":false,"pageScrolled":0,"frame":{"median":15.7,"p95":22.7,"max":23.2},"tasksOver50ms":[]}
+1/6 {"hourChangeFinished":{"median":15.1,"p95":25.1,"max":102.9},"frame":{"median":22.5,"p95":36,"max":110.8},"mapMovedRedraw":{"median":64.3,"p95":82,"max":82}} {"hourAtEnd":22,"mapMoved":false,"pageScrolled":0,"frame":{"median":16.9,"p95":23.9,"max":33.7},"tasksOver50ms":[]}
+opening {"msOnThisMac":269,"files":[["/api/heat",166415],["/br/heat",7819],["/heat-br.json",165217],["/heat.css",12250],["/heat.js",105983]]}
+The median of an hour change at 1/6 was 11.6 on b6f2ef4, at 20:11, and 20 on e847018.
+Files at this commit: /api/heat 166415, /heat-br.json 165217, /heat.css 12250, /heat.js 105983. Together 449865 bytes.
+
+== The screens of the pictures, before and after the last six commits. The HTML of the panel, the time bar and the key at 18:00
+7d2bcbf and 625222b give the same HTML in the 11 views compared: Rio de Janeiro in Portuguese, in English and on a phone, Brazil, Cuiabá on a phone, and Brazil and Rio de Janeiro with a late copy, without a server copy and without a forecast. The heat row in the highlights of /br is the same too. So no picture was taken again.
+
+== One visit with INMET live, 20:33. node checks/visit.cjs
+page errors, console errors, failed requests or requests to Open-Meteo: 0
+  200 https://apiprevmet3.inmet.gov.br/avisos/ativos
+  200 https://apiprevmet3.inmet.gov.br/estacao/proxima/3304557
+  200 https://apiprevmet3.inmet.gov.br/estacao/proxima/3166600
+The panel of Rio de Janeiro: "Calor perigoso na previsão de hoje", "27,0° no ar, umidade de 77%", "Medido às 20h na estação Rio de Janeiro - Jacarepaguá, a 21 km", "Previsão lida há 5 h. A próxima está atrasada."
+
+== git status --short
+(empty)
