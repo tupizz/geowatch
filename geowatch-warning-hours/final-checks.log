@@ -1,0 +1,363 @@
+Commit 333211a368ab4e42f14d667bc2abbb4a1714eee0, tree 0 changed files, base 4a2a3ccb64b1b6bcc71ad3bca8d7db748e0c331d
+Node v24.13.0, Python 3.12.3
+
+$ npm test
+
+> test
+> npm run seo:check && node --test scripts/check.mjs scripts/poll.test.mjs scripts/subscriptions.test.mjs scripts/water_cesan.test.mjs
+
+
+> seo:check
+> node scripts/assemble.mjs && node scripts/search/audit.mjs
+
+Search audit passed for 3552 pages with unique metadata and reachable canonical URLs.
+✔ directory covers all ranked distributors and eight connected utilities (26.574208ms)
+✔ bundled map layers and city index (6.626125ms)
+✔ water notice survey agrees with its own definitions and the documented counts (12.959584ms)
+✔ distributor survey agrees with the directory, its own definitions and the documented counts (3.962125ms)
+✔ only known station links and source routes are accepted (0.613208ms)
+✔ static map preview has no signup backend (0.195875ms)
+✔ standalone requests share one upstream read per feed and hold a failed read for a minute (529.749167ms)
+✔ satellite fallback, camera reuse and full-detail imagery (963.03175ms)
+✔ weather radar label states only what is drawn (17.421542ms)
+✔ weather radar follows real Leaflet tiles in real time (8601.48775ms)
+✔ animated assets, river geometries and IBGE coverage (84.774416ms)
+✔ six-hour rise from recorded SGB readings is withheld on gaps, dropouts, erratic series and hidden turns (8.747208ms)
+✔ gauge detail shows the last-hour change, projects from now and stays silent on old, stored or undated reports (25.463208ms)
+✔ every SACE status color keeps its official stage in each basin (2.688042ms)
+✔ seven equally weighted days exclude current level and reject incomplete days (2.976125ms)
+✔ CEMADEN rain gauges are read in one national pass with a token, in UTC (29.625792ms)
+✔ a malformed, implausible or unvalidated CEMADEN reading never passes as a healthy total (493.691541ms)
+✔ a CEMADEN read cut short, with a page missing or far smaller than the last one is never published (1438.398875ms)
+✔ a CEMADEN refusal or a failed sign-in is held, honours Retry-After and is never repeated at once (571.522083ms)
+(node:34441) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the CEMADEN request refuses redirects, caps the body and identifies itself (33.894458ms)
+✔ a day of rain polling through the scheduler stays under 12 requests a minute (14718.715083ms)
+✔ the standalone server never reads CEMADEN, even with an account in its environment (389.414916ms)
+✔ rain panel separates a measured zero, a silent gauge and a set-aside reading (14.236834ms)
+✔ Brazilian warnings name the state when CAP omits the municipality (3.514625ms)
+✔ a Brazilian city shows its last water test, the failures and the later tests, and says when there is none (28.158333ms)
+✔ the bundled water tests cover known cities only and carry no address (11.245417ms)
+✔ the rain layer appears only after a first reading, never for the US and never from a late feed (1181.50225ms)
+✔ scheduled and unconfirmed interruptions never become Copel incident markers (2.871917ms)
+✔ country lookup uses hosting geolocation only and never caches the hint (1.026791ms)
+✔ Census city search spans all 50 states and DC (21.947292ms)
+✔ US NOAA measurements reject stale stages and preserve official flood status (8.599708ms)
+✔ country choices isolate all startup assets and polling endpoints (78.037167ms)
+✔ Civil Defense ignores repeated coordinates and rejects incomplete downloads (16.188875ms)
+✔ alert geometry is transmitted without rounding or missing vertices (26.776167ms)
+✔ compact and legacy public alert responses coexist for open tabs (496.731875ms)
+✔ every artwork keeps an icon at a shared map position and edges (11.333833ms)
+✔ tornado watches and warnings remain separate from public notices (2.673875ms)
+✔ USGS earthquakes keep listed events within 300 km of the United States, across the antimeridian (9.094625ms)
+✔ an empty, stale, malformed or repeated earthquake list never reads as a quiet day (29.465084ms)
+✔ earthquake details give status, significance and the tsunami caveat in both languages (6.149584ms)
+✔ earthquakes are rings sized and stacked by magnitude on one canvas that moves no marker or label (210.508459ms)
+✔ one click opens the largest ring where it is now and leaves icons and double-click zoom alone (66.49375ms)
+✔ the pointer cursor marks a ring only for a free pointer (42.905125ms)
+✔ rings keep their place during a pinch and a click zooms only from a wide view (39.268208ms)
+✔ details of other layers never list earthquakes, and earthquake details list both (42.390125ms)
+✔ earthquakes on both sides of the 180° meridian are drawn without moving other layers (141.587542ms)
+✔ county estimates never sum overlapping feeds or convert missing reports to zero (56.177208ms)
+✔ at local zoom each separated fire retains its location ahead of selected and rare categories (13.863917ms)
+✔ recorded NIFC perimeters join incidents by fire identifier, keep their own dates and stay compact (22.057041ms)
+✔ an origin inside a bounding box can still be far outside the fire (2.371334ms)
+✔ perimeter adapter withholds implausible, misplaced and collapsed outlines and skips undated, stale, malformed and duplicate input (874.887417ms)
+✔ a US fire shows its perimeter with a dated label, flags an older outline and never treats a missing one as mapped (6.333541ms)
+✔ the map joins a perimeter to its incident, draws it and renders again once perimeters arrive (46.6735ms)
+✔ the perimeter source gets no trend chart or caption under Sources (10.6925ms)
+✔ river subline counts unique stations in the selected language (6.076417ms)
+✔ every plant type ships a 36-frame transparent sprite (88.13ms)
+✔ reservoir readings keep their own day and never invent storage (13.8135ms)
+✔ plant lookups reject unsupported countries (0.615709ms)
+✔ map switch sits immediately above the layer list (0.644916ms)
+✔ plant reports rank ahead of capacity, then expire after 48 hours (17.738333ms)
+✔ river feeds recheck stale caches and show gauge counts up to the 24-hour boundary (3.793125ms)
+✔ mobile sheet follows touch motion, snaps both ways and yields to scrolling (60.97425ms)
+✔ RGE separates rural customers before the neighborhood limit, including rural-only towns (50.863209ms)
+✔ outage disk area follows customer share and has no invented denominator (2.312042ms)
+✔ medical equipment counts appear only in large outages and never as people affected (12.697667ms)
+✔ a late file refreshes only the open panel that uses it (8.363458ms)
+✔ CPFL keeps municipalities it spells differently and drops mismatched codes (2.927625ms)
+✔ public alerts keep megaphones without painting regions, including when selected (30.830167ms)
+✔ trend charts leave gaps for missed polls and never add half of the US gauges (6.264417ms)
+✔ Sources loads only the selected country's history and renders its chart (3.880167ms)
+✔ transmission registry stays internally consistent and indexes both line ends (5.443334ms)
+✔ hotspots match nearby substations and short lines, never old or distant ones (2.17775ms)
+✔ grid copy never claims that a line is at risk or out of service (1.479125ms)
+✔ US gauge history uses observed feet, preserves gaps and caches by station (4.500458ms)
+✔ US transmission archive serves decodable routes connected at both ends (97.117333ms)
+✔ US wildfire origins compare against bends and exclude old and future points (49.29775ms)
+✔ the archive preserves unknown statuses around Denver and Salt Lake City (11.703542ms)
+✔ regional overlays are country-specific, deduplicable and limited to 69–229 kV (126.761292ms)
+✔ risk sectors are requested by whole one-degree cells in Brazil and leave out addresses and people (7.9975ms)
+✔ risk sectors keep their own date and mark unreadable or cut answers as incomplete (4.993125ms)
+✔ risk labels separate no sectors, still loading and an unavailable source in both languages (2.393291ms)
+✔ bundled risk areas fill São Paulo and the municipalities without SGB sectors (38.521917ms)
+✔ live city and state sources ask only for the fields they show and keep their own grades and dates (4.356375ms)
+✔ a failed risk request is unavailable, waits before a retry and never reads as no sectors (5.084166ms)
+✔ risk areas load on request, in Brazil only, and never feed alerts (5.871917ms)
+✔ INMET warnings keep the newest version, Brasília time and the holes of an area (2.456375ms)
+✔ an unreadable INMET warning reads as incomplete and never as a quiet day (1.433625ms)
+✔ INMET warnings keep the official words in Portuguese and are served to the browser (1.635959ms)
+✔ the rain warning page puts a warning before, over or after the hours of a disaster as the clock does (3.580833ms)
+✔ a rain disaster without a known hour is never shown as before or after a warning (3.471917ms)
+✔ the counts of rain warnings stand beside those of ordinary days (1.964041ms)
+✔ the text of each rain disaster lists its warnings as they were sent (3.16ms)
+✔ the rain warning page says what an hour is, which day is contested and that no person has checked it (6.28275ms)
+✔ a reader of the current weather warnings can reach the past ones (3.877125ms)
+✔ smoke pictures are asked for by whole day, only once Brazil's afternoon passes are due (1.775667ms)
+✔ the smoke label never reads a gap as clean air (1.622292ms)
+✔ the smoke panel dates the picture on screen, measures its data and keeps the caution (5.738708ms)
+✔ a failed smoke tile stays reported after panning and is replaced only by a better picture (10.795583ms)
+✔ a refresh that fails or hangs backs off, asks with a new address and keeps the good picture (14.538709ms)
+✔ an early smoke picture is read again after the tab was hidden, and tiles out of view do not count (5.383167ms)
+✔ every smoke picture has its own address and leaves nothing behind (25.605542ms)
+✔ the newest smoke day follows the clock and is read again while it can still fill in (5.822667ms)
+✔ smoke loads on request, in Brazil only, and never feeds alerts (7.294459ms)
+✔ the bundled mining dams are readable, translated and carry no operator (5.378375ms)
+✔ the dam label always dates the copy and says when it is old or missing (3.389708ms)
+✔ the dam panel keeps its cautions, marks every level, escapes names and stops when removed (5.271084ms)
+✔ mining dams load on request, in Brazil only, and never feed alerts (4.557208ms)
+✔ the bundled water loss gives both percentages and keeps the doubtful city out of the order (4.934041ms)
+✔ the bundled regions keep their own order, utilities and title, and the panel follows the map (2.231917ms)
+✔ the cities together lose the same share wherever a shared pipe is counted (2.972209ms)
+✔ a click on the water loss map finds the city under it (2.679166ms)
+✔ the water loss panel retries, selects a city, escapes names and stops when removed (5.806209ms)
+✔ water loss loads on request, in Brazil only, and never feeds alerts (3.871ms)
+✔ US wave forecasts use independent ocean samples and no Brazilian alert thresholds (20.207417ms)
+✔ wave forecast uses the published Navy limits and the highest hour of the next 72 (4.417916ms)
+✔ periods of high waves have a start, an end and a peak, and say when the end is unknown (14.9015ms)
+✔ missing wave data never reads as a calm sea (13.580625ms)
+✔ Civil Defense storm surf alerts are counted apart from the forecast (10.095167ms)
+✔ US high surf alerts keep their official text, times and missing outlines (4.452042ms)
+✔ coastal waves load on request and never feed alerts or email (3.700292ms)
+✔ swell phase follows the forecast offshore, bends toward the coast and leaves gaps without data (876.285625ms)
+✔ US wind profiles keep EIA IDs, annual dates and verified counts distinct (11.710542ms)
+(node:34442) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Previous alerts unreadable
+Previous alerts unreadable
+Previous alerts unreadable
+Previous alerts unreadable
+History write skipped usfire
+✔ D1 registry covers every feed once even on overlapping cron ticks (6.075875ms)
+✔ duplicate delivery, parser failure, expiry and recovery (3.743416ms)
+✔ a valid warning outlives the 12 hours Civil Defense keeps it in the feed (31.230917ms)
+✔ a warning is kept only from 11 hours 45 minutes and never listed twice (5.510333ms)
+✔ a renewed warning replaces the kept one only for the same area and at least as long (7.471333ms)
+✔ an unreadable or missing previous snapshot does not block new warnings (6.581542ms)
+✔ the standalone preview keeps the same warnings and the panel says so (6.863709ms)
+✔ history keeps one count per half hour in a fixed one-day ring (20.39075ms)
+✔ history counts events, not every station or unaffected town (0.213333ms)
+✔ the earthquake poll reads one USGS feed and stores a rolling 24-hour list and day count (7.49275ms)
+✔ perimeter outlines are published without a history count (1.692541ms)
+✔ a slow job cannot publish over its replacement (1.873167ms)
+✔ 2,904 simulated due rows are drained in bounded batches without network access (142.239666ms)
+✔ recurring polls exclude warmup and measure each source separately (32.690584ms)
+✔ only eligible warnings take slots from the oldest jobs (12.25125ms)
+✔ recurring overload accounts for every dispatch within the minute cap (1915.252584ms)
+✔ Cloudflare email stays disabled and consumes at most the allocated slots (3.989833ms)
+✔ reserve at most 200 primary and 100 backup attempts across concurrent sends (30.408333ms)
+✔ fall back only on confirmed Cloudflare quota rejection or allocated cycle exhaustion (6.680708ms)
+✔ delayed station snapshots last 24 hours, then expose only the last successful time (1.345542ms)
+✔ rain gauges ship disabled, then poll every five minutes and expire after fifteen (3.938667ms)
+✔ the Worker reads CEMADEN only when the source is enabled and both secrets are set (31.5995ms)
+✔ an edge hit never passes Cloudflare's four-hour browser lifetime to a live feed (0.619416ms)
+(node:34443) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ postal format, missing entries, correct country and prior preview required (63.284042ms)
+✔ mail checks reject malformed addresses and missing or null MX before sending (2.259916ms)
+✔ verification is atomic, encrypted, single use and removable (24.416833ms)
+✔ five failed guesses, expiry, resend rotation and pending cleanup (23.149333ms)
+✔ a stale or failed gauge does not hide a fresh one at flood stage nearby (16.335584ms)
+✔ incident coverage, flood stage, stale readings, opt-in and country isolation (1.113584ms)
+✔ retired public alerts cannot consume quota or send from old queue jobs (18.84325ms)
+✔ retiring public mail preserves active and pending subscriptions and other choices (32.7665ms)
+✔ only a current publication can mail, duplicate deliveries and unsubscribe are safe (15.281166ms)
+✔ US fire mail uses the mapped perimeter with its date and keeps the origin rule without one (7.38575ms)
+✔ a missing, failing or late perimeter snapshot never widens fire mail and one mapped version mails once (24.426959ms)
+✔ a second fire is announced, and a fire at its ceiling does not hide it (54.716208ms)
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+Alert delivery failed usfire E_FAILED
+✔ perimeter mail is shared across pages by need and distance and never exceeds its ceilings (18592.310125ms)
+✔ perimeter mail about one fire never delays the origin rule for another (59.278042ms)
+✔ Cloudflare rolling 24-hour and 31-day caps survive concurrency and never spill to backup (65.081667ms)
+✔ pending at quota survives cleanup, sends one link later and requires affirmative confirmation (18.034ms)
+✔ no alert before activation, no reminder after cancellation, no automatic repeat (24.721625ms)
+✔ an available CEP street coordinate takes priority over a municipal fallback (7.607375ms)
+✔ signup accepts all country topics, including power where reports are currently unavailable (20.793708ms)
+✔ HTML and plain text use the same signup links, keep raw URLs out of view, and escape feed content (10.071083ms)
+✔ only the verified browser can manage topics, without resending or changing address or location (21.717ms)
+✔ link activation also remembers the browser and replacing a subscription revokes old access (22.709833ms)
+✔ outage mail skips rural reports, generic labels, and distant incidents in the same municipality (0.648958ms)
+✔ legacy Geowatch links keep their path and query on the canonical HTTPS host (1.9175ms)
+✔ app deployments only claim the canonical domain and leave the redirect independent (471.662167ms)
+✔ Cesan notices keep the place, the day and the neighborhoods as published (42.449292ms)
+✔ a district in a Cesan title is reported as a gap, not moved to a municipality (12.187084ms)
+✔ Cesan notices never state a return time that the provider did not give (19.1125ms)
+✔ a changed Cesan format shows up as missing fields (0.341625ms)
+✔ a Cesan title with other words gives no place, day or kind (0.894958ms)
+✔ words outside the usual Cesan text are kept apart, not read as neighborhoods (34.0015ms)
+✔ Cesan status updates inside a list are never neighborhoods (14.142625ms)
+✔ a Cesan list written in another way is not split by guessing (6.500208ms)
+✔ a Cesan notice without the list keeps all its words (2.042333ms)
+✔ an empty Cesan list is an answer and a truncated one is an error (0.644292ms)
+✔ a Cesan notice is requested again only after it changes (17.758083ms)
+ℹ tests 181
+ℹ suites 0
+ℹ pass 181
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33789.583333
+[exit 0]
+
+$ python -m unittest discover -s scripts -p 'test_*.py'
+.................................Nothing written: gap after the week of 2016-11-27
+..........Skipping invalid forecast for 3304557 from 2026-08-28T00:00:00Z
+............................................................Frozen: 2026-11-15.json
+Forecasts scored: 0
+Already frozen: 2026-11-15.json
+Forecasts scored: 0
+Frozen: 2026-11-15.json
+Forecasts scored: 0
+Frozen: 2026-12-13.json
+Forecasts scored: 6
+Frozen: 2026-12-27.json
+Forecasts scored: 6
+3 ways, 2 nodes
+............................
+----------------------------------------------------------------------
+Ran 131 tests in 19.433s
+
+OK
+[exit 0]
+
+$ npm run cf:check
+
+> cf:check
+> npm run build && wrangler deploy --dry-run --outdir dist/dry-run
+
+
+> build
+> node scripts/assemble.mjs && bash scripts/build.sh
+
+Built ./dist
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+✨ Read 3738 files from the assets directory ./dist/public
+Total Upload: 603.45 KiB / gzip: 204.25 KiB
+Your Worker has access to the following bindings:
+Binding                                 Resource         
+env.POLL (geowatch-poll)                Queue            
+env.DB (geowatch)                       D1 Database      
+env.SNAPSHOTS (geowatch-snapshots)      R2 Bucket        
+env.ASSETS                              Assets           
+
+--dry-run: exiting now.
+[exit 0]
+
+$ npm run validate
+
+> validate
+> node scripts/validate-artifact.mjs
+
+Artifact is valid ESM and exports default.fetch
+[exit 0]
+
+$ wrangler d1 migrations apply geowatch --local
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+
+$ python -I .github/community.py <base>
+Community checks passed.
+[exit 0]
+
+$ python3 scripts/rain_warnings.py <the archive, same SHA-256>
+20 rows with an hour from both readers, 0 more than 1 h apart
+landslide or flash flood: 21 of 24 rows with an hour, from 15 events
+messages about rain: {('Chuvas Intensas', 'Alert'): 5087, ('Chuvas Intensas', 'Update'): 379, ('Tempestade', 'Update'): 355, ('Tempestade', 'Alert'): 2330, ('Tempestade', 'Cancel'): 951, ('Acumulado de Chuva', 'Alert'): 1013, ('Acumulado de Chuva', 'Cancel'): 545, ('Chuvas Intensas', 'Cancel'): 2726, ('Acumulado de Chuva', 'Update'): 152}
+other messages: {'Geada': 422, 'Baixa Umidade': 1882, 'Declínio de Temperatura': 213, 'Vendaval': 231, 'Onda de Frio': 37, 'Ventos Costeiros': 469, 'Onda de Calor': 217, 'Granizo': 1, 'Neve': 13, 'Seca': 2}
+rain messages of each year with the planned start at most 30 minutes from the time sent:
+  2021: 675 messages, 66% if 3 hours come off and 1% if the label is right
+  2022: 2387 messages, 79% if 3 hours come off and 1% if the label is right
+  2023: 1950 messages, 79% if 3 hours come off and 2% if the label is right
+  2024: 1646 messages, 65% if 3 hours come off and 4% if the label is right
+  2025: 1624 messages, 59% if 3 hours come off and 4% if the label is right
+rain within 6 h of the hour in 15 of 21 rows and 11 of 15 events, by luck 4e-06, usable: True
+any: {'before': 21}, before in 21 of 21 (85% to 100%), by event 15 of 15 (80% to 100%), on ordinary days 51.7%
+  the hours read as written, 3 h later: 1 rows change [('Nova Laranjeiras', 'during')]
+  3 h earlier: 0 rows change []
+  an update does not end the message it replaces: 0 rows change []
+  without Roca Sales: 20 of 20 15 of 15
+  in force at some hour of the recorded day: 33 of 34
+  in force at some hour of the recorded day: 21 of 21
+orange_or_red: {'after': 4, 'before': 15, 'none': 2}, before in 15 of 21 (50% to 86%), by event 9 of 15 (36% to 80%), on ordinary days 20.3%
+  the hours read as written, 3 h later: 1 rows change [('Nova Laranjeiras', 'during')]
+  3 h earlier: 0 rows change []
+  an update does not end the message it replaces: 1 rows change [('Araraquara', 'before')]
+  without Roca Sales: 14 of 20 9 of 15
+  in force at some hour of the recorded day: 26 of 34
+  in force at some hour of the recorded day: 16 of 21
+red: {'none': 8, 'before': 13}, before in 13 of 21 (41% to 79%), by event 7 of 15 (25% to 70%), on ordinary days 1.4%
+  the hours read as written, 3 h later: 4 rows change [('Franco da Rocha', 'during'), ('Petrópolis', 'during'), ('Várzea Paulista', 'during'), ('Veranópolis', 'during')]
+  3 h earlier: 0 rows change []
+  an update does not end the message it replaces: 0 rows change []
+  without Roca Sales: 13 of 20 8 of 15
+  in force at some hour of the recorded day: 21 of 34
+  in force at some hour of the recorded day: 13 of 21
+with the hours that were refused:
+  Canoas, 2024-05-04 00:00 to 06:00: {'any': 'before', 'orange_or_red': 'after', 'red': 'none'}
+  Bento Gonçalves, 2024-05-01 06:00 to 12:00: {'any': 'before', 'orange_or_red': 'before', 'red': 'during'}
+  Gramado, 2024-05-02 00:00 to 04:00: {'any': 'before', 'orange_or_red': 'before', 'red': 'before'}
+  Santa Maria, 2024-05-01 13:15 to 14:55: {'any': 'before', 'orange_or_red': 'before', 'red': 'before'}
+hour from the rain, 6 h wider on each side:
+  Bento Gonçalves, 2024-04-30 21:00 to 2024-05-01 17:00: {'any': 'before', 'orange_or_red': 'before', 'red': 'during'}
+  Gramado, 2024-04-29 07:00 to 2024-04-30 01:00: {'any': 'before', 'orange_or_red': 'during', 'red': 'during'}
+  Santa Maria, 2024-04-30 02:00 to 2024-04-30 19:00: {'any': 'before', 'orange_or_red': 'before', 'red': 'before'}
+[exit 0]
+
+$ git status --porcelain (the table did not change)
+[exit 0]
