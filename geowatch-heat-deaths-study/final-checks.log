@@ -1,453 +1,72 @@
-Checks of the study of deaths on the hottest days, January 1, 2027, macOS, Node 24.13.0.
-The tests ran on 7929293. The last commit, 8fde67d, changes one sentence of docs/HEAT_DEATHS.md, and the community check ran on it.
+Checks of the study of deaths on the hottest days, after the correction of the stations. January 1, 2027, macOS, Node 24.13.0.
 
-== npm test
-tests 260, pass 259, fail 1
-The one that failed: "weather radar follows real Leaflet tiles in real time". It measures real time and the computer was very busy (load above 200).
-Alone: failed once more, then passed (1 of 1). This branch changes no file that it reads.
+npm test, on c52aa71: tests 260, pass 259, fail 1. The one that failed: "weather radar follows real Leaflet tiles in real time".
+It measures real time and the computer was overloaded. It also failed 5 of 5 runs on a clean main.
+The last commit, 0fe936a, changes only text in docs. On it:
+python3 -m unittest discover -s scripts -p 'test_*.py': Ran 167 tests. OK (skipped=1)
+npm run cf:check: exit 0 (dry run). npm run validate: Artifact is valid ESM and exports default.fetch. npm run seo:check: passed for 3557 pages.
+Community check: Community checks passed.
+python -m unittest test_measured, in scripts/heat_deaths: OK. On the code before the correction: FAILED.
 
-== python3 -m unittest discover -s scripts -p 'test_*.py'
-Ran 167 tests. OK (skipped=1)
-
-== npm run cf:check
-exit 0 (dry run)
-
-== npm run validate
-Artifact is valid ESM and exports default.fetch
-
-== community check
-Community checks passed.
-
-== Second run of study.py with --open: the table of regions is byte for byte that of the run before 2026 was opened
-
+== study.py --open, with the corrected stations
 
 1. The whole country, deaths over the hot day and the next against usual, % (95% range)
-   main                               +7.9 (+6.6 to +9.3)
-   days in a row counted twice, as first frozen +9.2 (+7.5 to +10.9)
-   28 days each side                  +7.9 (+6.6 to +9.3)
-   without the shape of the season    +7.1 (+5.8 to +8.5)
-   hottest 5% of days                 +6.8 (+5.8 to +7.8)
+   main                               +8.0 (+6.7 to +9.3)
+   days in a row counted twice, as first frozen +9.2 (+7.5 to +11.0)
+   28 days each side                  +8.0 (+6.6 to +9.4)
+   without the shape of the season    +7.2 (+5.8 to +8.6)
+   hottest 5% of days                 +6.9 (+5.8 to +7.9)
    heat index                         +7.0 (+5.8 to +8.3)
    warm nights (lowest of the day)    +6.4 (+5.0 to +7.8)
-   without November 2023              +7.5 (+6.4 to +8.7)
-   aged 65 or more                    +10.0 (+8.2 to +11.9)
-   at home                            +11.3 (+9.6 to +13.2)
-   only to 2023                       +8.5 (+7.0 to +10.1)
-   2008 to 2018                       +8.8 (+7.0 to +10.6)
-   2019 to 2025                       +7.0 (+5.2 to +8.9)
-   only regions with a checked temperature +7.7 (+6.5 to +9.0)
+   without November 2023              +7.6 (+6.4 to +8.7)
+   aged 65 or more                    +10.1 (+8.3 to +11.9)
+   at home                            +11.4 (+9.6 to +13.2)
+   only to 2023                       +8.6 (+7.0 to +10.1)
+   2008 to 2018                       +8.9 (+7.0 to +10.7)
+   2019 to 2025                       +7.1 (+5.2 to +9.0)
+   only regions with a checked temperature +7.8 (+6.5 to +9.1)
 
 2. The same dates of the calendar in other years, when it was not hot. It should give about zero
-   [-0.02, -0.28, 0.25]
+   [-0.01, -0.27, 0.25]
 
 3. Which way of borrowing tells best the years it did not see? Learns from 2008 to 2018, scored on 2019 to 2025
-   nearby     1253.2  worse than the best by    0.0 (95% of draws +0.0 to +0.0)
-   nested     1260.3  worse than the best by    7.1 (95% of draws -51.2 to +60.4)
-   state      1415.4  worse than the best by  162.1 (95% of draws -150.8 to +524.1)
-   country    1453.7  worse than the best by  200.5 (95% of draws -549.2 to +1268.9)
-   middle     1587.7  worse than the best by  334.5 (95% of draws +177.2 to +494.3)
-   own        2036.9  worse than the best by  783.6 (95% of draws +466.5 to +1092.2)
-   sizes of the real differences: {'nested: own, middle, state': [0.0204, 0.0334, 0.0372], 'nearby: own, distance': [0.0, 0.0517]}
+   nearby     1257.5  worse than the best by    0.0 (95% of draws +0.0 to +0.0)
+   nested     1261.9  worse than the best by    4.4 (95% of draws -57.0 to +59.8)
+   state      1394.4  worse than the best by  136.9 (95% of draws -188.5 to +491.6)
+   country    1456.8  worse than the best by  199.3 (95% of draws -558.9 to +1256.9)
+   middle     1592.9  worse than the best by  335.4 (95% of draws +176.7 to +493.9)
+   own        2039.2  worse than the best by  781.7 (95% of draws +451.3 to +1106.6)
+   sizes of the real differences: {'nested: own, middle, state': [0.0204, 0.0335, 0.0361], 'nearby: own, distance': [0.0, 0.0511]}
 
 4. Do the labels and the differences hold on the years kept out?
-   region: rise           310 regions, later: [8.55, 5.73, 11.45]
-   region: no clear rise   58 regions, later: [2.59, 1.46, 3.72]
-   region: cannot tell    142 regions, later: [5.23, 4.3, 6.16]
-   region: slope of the later rise on the earlier guess, 1 is perfect and 0 is no use: [0.64, 0.4, 0.93]
-   the same slope inside each state, its range, and the largest of 200 with the regions shuffled inside their states: [0.78, 0.51, 1.0, 0.33]
+   region: rise           327 regions, later: [8.42, 5.72, 11.19]
+   region: no clear rise   41 regions, later: [2.19, 0.99, 3.41]
+   region: cannot tell    142 regions, later: [5.45, 4.54, 6.36]
+   region: slope of the later rise on the earlier guess, 1 is perfect and 0 is no use: [0.65, 0.39, 0.94]
+   the same slope inside each state, its range, and the largest of 200 with the regions shuffled inside their states: [0.76, 0.5, 0.97, 0.3]
    areas that may have a number: ('state', 'middle', 'region') | the count is biased, so none has: False
 
 5. All the years, 2008 to 2025
-   level shown: {np.str_('middle'): np.int64(294), np.str_('none'): np.int64(12), np.str_('region'): np.int64(69), np.str_('state'): np.int64(135)}
-   verdict: {np.str_('cannot tell'): np.int64(102), np.str_('no clear rise'): np.int64(42), np.str_('rise'): np.int64(366)}
+   level shown: {np.str_('middle'): np.int64(299), np.str_('none'): np.int64(12), np.str_('region'): np.int64(69), np.str_('state'): np.int64(130)}
+   verdict: {np.str_('cannot tell'): np.int64(101), np.str_('no clear rise'): np.int64(41), np.str_('rise'): np.int64(368)}
 
 6. Checks of each number: the second method, and without November 2023
-   final: {'cannot tell': 161, 'no clear rise': 42, 'rise': 307} {'depends on November 2023': 7, 'dropped in the first run': 61, 'no area is precise enough': 12, 'the range is too wide': 74, 'the second method disagrees': 7}
+   final: {'cannot tell': 165, 'no clear rise': 41, 'rise': 304} {'depends on November 2023': 7, 'dropped in the first run': 62, 'no area is precise enough': 12, 'the range is too wide': 75, 'the second method disagrees': 9}
 
 7. January to June 2026, never used above
-   {'country': [4.62, -0.91, 10.46], 'rise': [5.7, -19.7, 39.13], 'no clear rise': [2.3, -1.39, 6.14], 'cannot tell': [4.53, -0.85, 10.19]}
+   {'country': [5.11, 0.09, 10.37], 'rise': [5.8, -19.64, 39.3], 'no clear rise': [3.81, 0.3, 7.45], 'cannot tell': [4.65, -0.09, 9.61]}
 
 8. The days after, in one model with the season, the day of the week and holidays
-   Brasil         to day 1: +9.7 ± 0.9, to day 3: +12.4 ± 1.6, to day 7: +14.3 ± 2.6, to day 14: +14.1 ± 2.6, to day 21: +12.7 ± 2.8, to day 28: +11.2 ± 3.0
+   Brasil         to day 1: +9.8 ± 0.9, to day 3: +12.5 ± 1.6, to day 7: +14.4 ± 2.6, to day 14: +14.2 ± 2.6, to day 21: +12.8 ± 2.9, to day 28: +11.3 ± 3.0
    Centro-Oeste   to day 1: +8.6 ± 1.7, to day 3: +13.1 ± 2.4, to day 7: +19.9 ± 2.9, to day 14: +23.9 ± 3.0, to day 21: +21.4 ± 4.0, to day 28: +23.8 ± 4.2
-   Nordeste       to day 1: +4.5 ± 0.8, to day 3: +6.7 ± 1.0, to day 7: +7.6 ± 1.3, to day 14: +7.8 ± 1.8, to day 21: +6.8 ± 2.2, to day 28: +4.7 ± 3.1
-   Norte          to day 1: +4.5 ± 1.9, to day 3: +5.4 ± 1.8, to day 7: +4.8 ± 2.8, to day 14: +3.4 ± 3.0, to day 21: +3.1 ± 3.6, to day 28: +2.6 ± 4.4
-   Sudeste        to day 1: +12.3 ± 1.6, to day 3: +15.0 ± 2.9, to day 7: +18.0 ± 4.8, to day 14: +17.2 ± 4.6, to day 21: +15.6 ± 5.2, to day 28: +14.3 ± 5.5
-   Sul            to day 1: +13.2 ± 2.0, to day 3: +16.3 ± 3.3, to day 7: +15.6 ± 5.1, to day 14: +15.0 ± 4.9, to day 21: +13.6 ± 5.1, to day 28: +10.5 ± 4.8
+   Nordeste       to day 1: +4.6 ± 0.8, to day 3: +6.8 ± 1.0, to day 7: +7.8 ± 1.4, to day 14: +8.1 ± 1.8, to day 21: +6.8 ± 2.3, to day 28: +4.9 ± 3.1
+   Norte          to day 1: +4.6 ± 1.9, to day 3: +5.9 ± 1.9, to day 7: +4.8 ± 2.7, to day 14: +3.6 ± 3.2, to day 21: +3.7 ± 3.8, to day 28: +3.7 ± 4.7
+   Sudeste        to day 1: +12.3 ± 1.6, to day 3: +15.1 ± 2.9, to day 7: +18.0 ± 4.8, to day 14: +17.3 ± 4.7, to day 21: +15.8 ± 5.2, to day 28: +14.4 ± 5.5
+   Sul            to day 1: +13.2 ± 2.0, to day 3: +16.3 ± 3.3, to day 7: +15.7 ± 5.1, to day 14: +15.0 ± 4.9, to day 21: +13.6 ± 5.1, to day 28: +10.5 ± 4.8
 
 9. Each day by how long ago the last hot day was, against usual, and what chance alone gives
    Centro-Oeste   +11.7±1.7 +5.8±2.9 +6.0±3.2 +3.1±3.4 +4.6±3.6 +2.2±3.7 +2.0±3.9 +0.5±4.0 +0.6±4.1
-   Nordeste       +4.9±1.3 +3.1±1.7 +2.1±1.9 +0.6±2.0 +0.9±2.1 +0.7±2.2 +0.0±2.3 -0.8±2.4 -0.2±2.5
-   Norte          +3.7±1.2 +3.2±1.9 -0.6±2.1 +0.6±2.3 -0.3±2.5 -1.6±2.6 -2.6±2.8 -0.4±2.9 -0.7±3.0
-   Sudeste        +11.9±1.5 +6.3±2.2 +1.1±2.3 +0.4±2.4 +0.3±2.5 -0.2±2.6 -0.5±2.7 -0.7±2.7 -0.4±2.8
-   Sul            +12.6±1.9 +4.6±2.6 +0.0±2.7 +0.5±2.8 -1.6±2.9 -0.6±3.0 -0.3±3.1 +0.0±3.2 -0.0±3.3
-
-
-== Attack on the first run, by a separate agent
-
-# Trying to knock down the heat and deaths result
-
-Written by an AI model (Claude Opus 5.6), the same family as the one that wrote the study.
-No person has checked it.
-It used the study's own data and loading code, so an error in the source files would be shared.
-The 2026 deaths were not opened, and the second count was not read.
-
-## Result
-
-The rise is real in these files: none of the placebos gave anything near it.
-Two things should not be published as they stand.
-"About 9%" counts many days twice; counted once, the rise is 7.9%.
-And most of the "several hundred regions" show the number of a larger area, which is not evidence about that region alone.
-
-Ranges are 95%.
-"Published" means the first run, before 2026.
-
-## Findings, by harm if published
-
-### 1. Days inside a heat wave are counted twice
-
-**What is wrong.** The code adds "this hot day and the next" for every hot day.
-In a run of hot days, each middle day enters twice.
-The rule can be read that way, but the sentence "deaths on the hottest 3% of days and the day after" cannot.
-
-**Evidence.**
-
-| | Each pair added (the code) | Each day once |
-| --- | ---: | ---: |
-| Deaths seen | 1,341,425 | 996,129 |
-| Above usual | 112,863 | 73,236 |
-| Country | +9.2% (+7.5 to +10.9) | +7.9% (+6.6 to +9.3) |
-| Centre-West | +11.5% | +10.2% |
-| Northeast | +4.7% | +4.2% |
-| North | +3.9% | +3.5% |
-| Southeast | +11.7% | +10.1% |
-| South | +11.5% | +9.9% |
-
-The column `deaths_seen` of the table has the same problem.
-It is 1.37 times the real number of deaths in the median region and up to 1.64 times.
-The excess would be overstated by 54% if someone subtracted the two columns.
-
-**How much it changes.** About 1.1 points in the median published rise, 2.7 at most.
-Of the 391 published rises, 384 are still a rise before the other checks.
-No area shown falls below 100 distinct deaths.
-
-**What to change.** Never publish `deaths_seen` or `deaths_usual` as numbers of people: recount them with each day once.
-Either lead with +7.9%, or keep +9.2% as the frozen number, say that long heat waves weigh more in it, and put +7.9% beside it.
-This makes the claim **weaker**, so it is safe to do after seeing the deaths, as a dated change.
-
-### 2. A number borrowed from a larger area reads as a finding about the region
-
-**What is wrong.** Only 39 of the 391 published rises use the region's own count; 207 use the intermediate region and 145 the state.
-The range shown is the range of that area's average, not of the region.
-
-**Evidence, for the 391 published rises.**
-
-| Level shown | Regions | Own count alone is clearly above zero | Own count is zero or below | Own count after borrowing is clearly above zero |
-| --- | ---: | ---: | ---: | ---: |
-| Region | 39 | 36 | 0 | 39 |
-| Intermediate region | 207 | 104 | 22 | 165 |
-| State | 145 | 93 | 8 | 123 |
-| All | 391 | 233 | 30 | 327 |
-
-- For state numbers, the best guess for the region itself falls outside the range shown in 52% of the regions. The state range is about 3.4 points to each side; the range for the region itself is about 5.2.
-- Regions inside one state differ by about 3.8 points (standard deviation), so one region can sit 7 or more points from its state.
-- On the years kept out, regions that showed a state number fell inside the combined 95% range 88% of the time, those with an intermediate number 91%, and those with their own 100% (21 regions).
-- In 26 published rises the area's own range, before borrowing, includes zero: 21 intermediate regions' numbers, 3 regions and 2 in Acre. There, borrowing alone makes the rise clear.
-
-**Belo Horizonte is not misled.** It shows Minas Gerais, +10.8% (+7.5 to +14.2).
-Its own count is +11.7% (+5.8 to +17.9) and the rest of the state +12.1%.
-Only the precision is borrowed.
-**Bahia and Ceará are the real danger.** Salvador is +2.0% and the rest of Bahia +8.0%; Fortaleza +1.5% and the rest of Ceará +4.5%.
-The rule protects both capitals because they show their own count.
-
-**What to change.** Say "in the state of X", never "in your region", when the level is not the region.
-Write "39 regions have a clear rise of their own, and 352 more are in an area with one".
-Publishing the 327 as an extra column is fine.
-This makes the claim **weaker**.
-Do not change the 5 point limit or the order of the levels now.
-
-### 3. Salvador, Fortaleza and Belém
-
-- **Salvador** is published as a rise: +2.3% (+0.7 to +3.9) after borrowing. This conflicts with the "no clear rise" of the city (+1.7%, -0.7 to +4.1). The region's own count is +2.0% (+0.3 to +3.7), and without the days tied at the limit +2.3% (+0.3 to +4.2). The lower end is no larger than the error of the design itself (finding 5). People aged 65 or more: +1.2% (-0.9 to +3.3). The hottest 1% of days: +1.0% (-1.8 to +3.8). But the warmest nights give +6.2% (+3.6 to +8.8). The label follows the rule but is fragile.
-- **Fortaleza** becomes "we cannot tell", because without November 2023 it is no longer clear. Own count: +1.5% (-0.1 to +3.2). Fair.
-- **Belém** is "no clear rise", +1.3% (-0.8 to +3.4). Own count: +1.0% (-1.2 to +3.3). Nights, heat index and people aged 65 or more agree. Fair.
-
-**What to change.** Keep the Salvador label, because the rule gave it, and say on its page that the rise is small and that the city alone shows none that is clear.
-More widely, 29 published rises have a lower end under +1%.
-Call these "small rise" or "close to the limit of what this count can see".
-This makes claims **weaker**.
-
-### 4. The second method for states measures something else
-
-**What is wrong.** For a group, the second method uses the share of the state that is hot that day.
-It is then driven by days when nearly the whole state is hot, and those days are worse.
-
-**Evidence.**
-
-- Rise by share of the state that is hot: under 10%, +5.3%; 10 to 25%, +5.6%; 25 to 50%, +4.7%; 50 to 75%, +6.6%; over 75%, +10.8%.
-- On invented deaths with the same +8% everywhere, the two methods agree (8.0 and 8.2). The code is right; the model is wrong for groups.
-- The same second method fitted region by region and then averaged gives numbers close to the first method with each day once.
-
-| State | First method | Each day once | Second, region by region | Second, on the state |
-| --- | ---: | ---: | ---: | ---: |
-| MT | 7.4 | 6.4 | 5.7 | 11.8 |
-| PR | 10.9 | 9.7 | 9.7 | 15.8 |
-| SC | 9.0 | 7.4 | 7.2 | 12.8 |
-| BA | 6.1 | 5.5 | 5.0 | 8.3 |
-| MG | 12.0 | 10.3 | 9.5 | 15.2 |
-
-**How much it changes.** The drop rule removed 61 regions: 56 that show a state (MT, PR, BA, SC, MA, PB, PE, RR) and 5 that show an intermediate region.
-Averaged region by region, no state falls outside the range of the first method, so none of the 56 would go.
-The rule also punishes precision: a narrow range is easier to miss.
-It does not remove places with no rise; in MT, PR and SC the first method shows a clear rise and the second a larger one.
-
-**What to change.** Do not bring those 56 back now: that would make claims **stronger** after seeing the deaths.
-Keep "we cannot tell", and say that it came from a badly matched check and not from a sign of no rise.
-Write the better check down for the next version.
-
-### 5. The ranges do not include the small error of the design
-
-Fake hot days on the same dates of other years, or some weeks away, should give zero.
-For the country they give -1.0 to +0.6.
-The worst is 28 days after: -1.0% (-1.4 to -0.6).
-This is nothing against +9%, but it matters for a rise whose lower end is +0.5%.
-
-With fake dates, where no area differs from another, the borrowing step gives all areas almost the same narrow range.
-Two of 20 such runs then called 497 and 347 regions a "rise", on a country number of +0.4% and +0.3%.
-The cause is that it treats areas as independent, although they share the same months.
-On the real hot days this does **not** matter: with the shared months included, the error grows 0% for states, 3% for intermediate regions and 6% for regions in the median, and all 391 rises and 18 "no clear rise" stay.
-
-**What to change.** No number. State that rises under about 1% cannot be told from the error of the method. **Weaker.**
-
-### 6. "The labels hold" has no teeth, and the slope has only some
-
-- With the later years shuffled between all regions, the "rise" group still had a later rise above zero in 8 of 8 tries. It had to: the whole country rises.
-- The slope catches that shuffle: it passes 12% of the time in 200 tries, against 2.5% expected. The largest slope was 0.16 and the real one is 0.62.
-- With regions shuffled only inside their states, the slope still passes 100% of the time, with a median of 0.40. So the test as written shows that states or parts of the country differ, not that regions do.
-- **A harder test passes.** The slope inside states is 0.72 (0.51 to 0.92). Shuffled inside states, the largest of 200 was 0.25.
-- Regions called "cannot tell" by 2018 later had +6.6% (+5.4 to +7.8), and "no clear rise" +1.8% (+0.5 to +3.1). Neither means no risk.
-
-**What to change.** Do not cite the label test as proof.
-Report the slope inside states, marked as added after seeing the deaths.
-It adds support but must not open any new label.
-
-### 7. "The following three weeks did not make up for the extra deaths"
-
-The sum to day 21, against one day of usual deaths: Centre-West +21.4 ± 4.0, Southeast +15.6 ± 5.2, South +13.6 ± 5.1, Northeast +6.7 ± 2.2, North +3.1 ± 3.6.
-The wording is supported in four parts, and the North must say "we cannot tell".
-With 14 days before the hot day added to the model, the same four hold.
-
-Three limits:
-
-- On fake hot days from other years this sum should be zero. In 4 runs over 5 parts, 3 of 20 ranges missed it: +5.0 ± 2.8 in the Centre-West, +3.5 ± 2.3 in the Northeast and -3.1 ± 3.0 in the Southeast. The ranges are a little narrow. The Northeast is the least safe of the four, and its sum to day 28 is +4.7 ± 3.1.
-- After day 8 the sums are slightly negative for the country, -1.6 ± 1.3. Some deaths may have been brought forward, but far fewer than the extra ones.
-- It covers the 385 regions with two or more deaths a day (95% of deaths), so it cannot be said of one small region.
-
-In the Centre-West, extra deaths go on from day 2 to day 21 (+12.8 ± 3.7).
-It may be lasting heat, smoke or dry air; these files cannot tell.
-
-**What to change.** Say "did not fully make up", for the part of the country. **Weaker.**
-
-### 8. "Each year" and "this much" need care
-
-- Three years, 2019, 2023 and 2024, have 66 of the 172 hot days a region has on average.
-- Two months hold 19% of the extra deaths: November 2023 (10%) and February 2014 (8.5%).
-- Without 2014, 2023 and 2024 the rise is +8.1% (+6.9 to +9.2). Every year on its own is above zero, from +3.8% to +18.4%.
-- From April to August it is +3.1% (+1.6 to +4.7), with few hot days.
-- Days hottest for their time of year, in place of the hottest of all, give +6.3% (+4.5 to +8.1).
-
-**What to change.** No number. Say that it is an average and that a few great heat waves weigh much.
-
-### 9. Small points in the code
-
-- Ties at the limit: 22 regions have more than 3.3% of their days as hot, 18 of them with a station. Salvador has 3.7%. Dropping the ties does not change it.
-- The heat index always comes from the grid, even in the 58 regions where the temperature comes from a station. The heat index line is not the same places measured another way.
-- Deaths without a municipality are 0.2% of all, and fell from 4,185 in 2008 to 1,975 in 2025. The worst state is Rio de Janeiro, 0.9%. Too few to matter.
-
-## Attacks that failed
-
-| Attack | Result |
-| --- | --- |
-| Hot days moved to the same dates, 1 to 6 years before or after | -0.5% to +0.6% in 12 tries; 1 of 12 ranges misses zero |
-| Hot days moved 14, 21 or 28 days before | 0.0%, +0.3%, +0.3% |
-| Hot days moved 7, 14, 21 or 28 days after | -0.3%, -0.7%, -0.7%, -1.0% |
-| Hot days of a distant region | About +1.9% at 300 to 600 km, which share the same heat; +0.7 to +1.1% at 600 to 1,000 km; zero beyond 1,000 km |
-| Off by one day, or wrong direction | Hot days alone for four days each side: two days before +1.3%, one before +2.5%, the day +5.5%, the next +3.0%, two after -0.2%. The peak is where it should be |
-| Weekday and holidays | +9.3%. Hot days fall evenly on weekdays, 13.9 to 14.8% |
-| New Year, without 20 December to 6 January | +9.1% |
-| Window of 21, 28 or 90 days | +9.2%, +9.2%, +9.1%. With 14 days, +6.3%, but only 26% of the hot days can be counted |
-| Longer gap after a hot day, 10 days, and 3 before | +9.7% |
-| Warming with ageing: hottest 3% inside each year | +8.4% (+6.9 to +9.8) |
-| Years with much dengue, without 2015, 2016 and 2024 | +9.7% (+7.4 to +11.9) |
-| Ranges too narrow: whole years or quarters drawn in place of months | Country the same; state errors grow 6% and 2% |
-| Capitals opened before the rule | 14 regions +9.0%; the other 496 +9.3% |
-
-An epidemic or a registration change would have to fall on the exact days of heat, in each region, and not on the same dates of other years or two weeks before.
-Smoke and dry air on the very days of heat remain possible, because no placebo by date can separate them.
-
-## What must not change now
-
-The 5 point limit, the order of the levels, the hottest 3%, the drop rule and the 18 "no clear rise" labels.
-Each change that would add a rise makes the claim stronger after the deaths were seen.
-
-
-== Second count, by a separate agent with its own code
-
-# Second count: deaths on the hottest days in the 510 regions, 2008 to 2025
-
-Written by an AI model (Claude Opus 5.6) from the written rule and the raw files, without seeing the code or the results of the first count.
-No person has checked it.
-2026 was not opened.
-The first count may share mistakes with this one, because the sources and the family of the model are the same.
-
-## Main result
-
-Deaths on the hottest 3% of days and the day after each were **7.9% above usual (95% range 6.6% to 9.3%)**, with 995,452 deaths seen on those days.
-March 2020 to March 2022 is out.
-
-| Count | Above usual | 95% range |
-| --- | ---: | ---: |
-| Main | +7.90% | +6.60 to +9.34 |
-| 28 days each side | +7.98% | +6.64 to +9.44 |
-| No step of the season | +7.21% | +5.93 to +8.56 |
-| 28 days each side and no step of the season | +7.82% | +6.49 to +9.25 |
-| Hottest 5% | +6.74% | +5.75 to +7.84 |
-| Without November 2023 | +7.44% | +6.35 to +8.79 |
-| Only to 2023 | +8.54% | +6.97 to +10.23 |
-| Only the 396 regions with a checked temperature | +7.66% | +6.38 to +9.02 |
-| 65 or more | +10.05% | +8.30 to +11.96 |
-| Deaths at home | +11.29% | +9.42 to +13.40 |
-| Warmest nights, ERA5-Land in every region | +6.48% | +5.16 to +7.95 |
-| Heat index, ERA5-Land in every region | +7.02% | +5.82 to +8.40 |
-| Plain temperature, ERA5-Land in every region | +7.89% | +6.59 to +9.33 |
-| Second method (one model) | +7.74% | +6.29 to +9.20 |
-
-With 28 days each side, 15,356 region-days have fewer than 20 ordinary days around them and drop out.
-In the main count 94 drop out.
-
-| Part | Above usual | 95% range |
-| --- | ---: | ---: |
-| Norte | +3.28% | +1.86 to +4.77 |
-| Nordeste | +4.37% | +3.64 to +5.12 |
-| Centro-Oeste | +9.46% | +7.32 to +11.64 |
-| Sudeste | +10.00% | +7.68 to +12.73 |
-| Sul | +9.90% | +7.76 to +12.37 |
-
-## Temperature source
-
-338 regions use ERA5-Land after the check, 58 use a station, and 114 have no station to check.
-The rule says 342, 58 and 110.
-My day needs 18 hourly readings to be valid.
-With 12 readings the same code gives exactly 342, 58 and 110.
-Changing the temperature column and this limit together moves the country by less than 0.1 point.
-
-The stations need their most recent coordinates.
-In the files before 2019 some are wrong: the station of Cuiaba is written about 70 km from where it is, and more than 40 stations move by over 10 km between files.
-My first run took the median of each station's yearly coordinates and lost Cuiaba.
-I changed it after noticing that the rule uses a station there.
-The country went from +7.89% to +7.90% and the counts of the verdicts did not change.
-
-## Placebo
-
-The same calendar dates in years when they were not hot: 0.00% (-0.26 to +0.27).
-It passes the limit of 1.5%.
-
-This test can hardly fail, because those dates are ordinary days, and the usual deaths and the season are made from the same ordinary days.
-So I ran a harder one: the hot dates of each year moved 1, 2 or 3 years forward or back, and kept out of the usual days as real hot days are.
-The six runs give from -0.32% to +0.40%, and every range includes zero.
-The count is not biased by more than about half a point in this way.
-
-## Ways of borrowing
-
-Learned on 2008 to 2018 and scored on the later years.
-Lower is better.
-
-| Way | Poisson deviance |
-| --- | ---: |
-| Toward the intermediate region and the state | **1258.1** |
-| Toward the neighbors by distance | 1267.1 |
-| One number for the country | 1395.8 |
-| One for each state | 1402.8 |
-| One for each intermediate region | 1668.2 |
-| The region alone | 2174.1 |
-
-The first two are close.
-With the neighbors instead, 493 of the 510 verdicts stay the same, before the reasons to drop a number are applied to that version.
-
-## Tests on the years kept out
-
-Both pass, so the regions keep their own numbers.
-
-- **The labels hold.** The 354 regions with a clear rise by 2018 have +7.84% (+5.77 to +10.80) together in the later years. The 65 others precise enough by 2018 have +2.72% (+1.86 to +3.67).
-- **The differences hold.** The slope is 0.72 (0.34 to 1.27). With a guess for each single region, whatever area it would show, it is 0.58 (0.31 to 0.96).
-- Repeated with the states, though the rule does not ask for it: +7.21% (+5.50 to +9.55) and a slope of 0.62 (0.25 to 1.15).
-
-The differences are real, but they are smaller in the later years than the guesses said.
-
-## Verdicts
-
-| Verdict | Regions |
-| --- | ---: |
-| Clear rise | 442 |
-| No clear rise | 30 |
-| Cannot tell | 38 |
-
-- **Area shown:** 61 regions show their own count, 262 their intermediate region, 175 their state and 12 none.
-- **Cannot tell:** 21 have a range too wide, 12 have no area precise enough and 5 depend on November 2023.
-- The 12 with no area are all of Mato Grosso do Sul.
-- The 5 are region 230014 in Ceara and regions 290003 to 290006 in Bahia.
-- The second method never falls outside the range of an area.
-
-The numbers of each region are in regions.csv.
-
-## The days after
-
-Sum of the extra deaths from the hot day to the day in the column, as a percentage of the usual deaths of one day.
-
-| Place | 1 | 3 | 7 | 14 | 21 | 28 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Norte | +4.0 (2.3 to 5.7) | +5.9 (3.9 to 7.9) | +5.5 (3.1 to 7.9) | +3.9 (0.8 to 7.0) | +3.3 (0.0 to 6.7) | +2.2 (-0.8 to 5.1) |
-| Nordeste | +4.9 (4.0 to 5.7) | +7.4 (6.2 to 8.6) | +8.7 (7.1 to 10.3) | +8.7 (6.0 to 11.5) | +7.7 (4.1 to 11.3) | +5.9 (1.7 to 10.3) |
-| Centro-Oeste | +8.4 (6.3 to 10.5) | +12.7 (9.9 to 15.5) | +19.8 (15.7 to 24.1) | +22.9 (18.9 to 27.0) | +19.4 (14.9 to 24.0) | +20.1 (15.0 to 25.5) |
-| Sudeste | +13.2 (11.1 to 15.3) | +16.4 (12.6 to 20.4) | +20.1 (13.5 to 27.2) | +18.3 (11.4 to 25.6) | +15.4 (8.3 to 23.0) | +12.2 (5.1 to 19.7) |
-| Sul | +14.9 (12.5 to 17.3) | +18.6 (14.4 to 22.9) | +18.6 (12.1 to 25.5) | +19.4 (11.8 to 27.4) | +18.8 (10.0 to 28.2) | +17.1 (8.9 to 26.1) |
-| Brazil | +10.4 (9.1 to 11.7) | +13.6 (11.2 to 16.0) | +16.1 (11.9 to 20.3) | +15.1 (10.8 to 19.7) | +12.9 (8.4 to 17.5) | +10.5 (6.2 to 15.0) |
-
-The sum up to 21 days is above zero in the five parts.
-In Norte it is so by a hair: its lower end is +0.004, and I would not use the sentence there.
-When the model gets one level for each month in place of one for each year, Norte gives +1.6 (-4.3 to +7.9) and includes zero, and the other four parts stay above zero.
-
-These sums are not the main number.
-They add up the days after one hot day, and the main number is an average per day, over hot days that often come in a row.
-
-## Where the rule was ambiguous, and what I chose
-
-1. **Hot days in a row.** Each calendar day counts once. Counting each pair in full gives +9.3%, so this choice matters most.
-2. **Hottest 3%.** At or above the 97th percentile of all days from 2008 to 2025, with the pandemic and ties included.
-3. **Season of the state.** A yearly curve with four harmonics, fitted to ordinary days with a level for each region and year. Two, three or six harmonics give +7.9% to +8.1%.
-4. **Moving the usual.** The sum of deaths on the ordinary days over the sum of the season on them, times the season of the day.
-5. **A station's hot days.** The hottest 3% of its days with readings, against the hottest 3% of ERA5-Land on the same days. Comparing with all the days of ERA5-Land would send about seven more regions to a station.
-6. **Station temperature.** The column with the highest of the previous hour. Nine years means 9 x 365.25 valid days, not in a row.
-7. **The scale of the station.** Same average and same standard deviation on the days both have.
-8. **Main city.** The seat of the municipality in the 2010 file of IBGE, because the list of places has no coordinates.
-9. **Clock.** A fixed offset for each region, without summer time.
-10. **Larger error.** The wider of the two 95% ranges. Plain counting looks only at the deaths seen, not at the error of the usual.
-11. **Borrowing.** A normal model on the ratio, with the spreads learned by restricted likelihood. Intermediate regions and states borrow through the same model, weighted by usual deaths.
-12. **Learning years.** Hot days and the season come from all years, also when learning only from 2008 to 2018.
-13. **Earlier guesses.** The number each region would have shown by 2018, with the later years weighted by usual deaths.
-14. **Second method.** A Poisson model with one level for each region and year, four harmonics, day of the week, three kinds of holiday, and a separate term for the second and third day after.
-15. **Placebo.** Dates weighted by how often they were hot. Without weights it is -0.01%.
-16. **Deaths.** No fetal deaths are in the files. Deaths without a known municipality left out from 2008 to 2025: 58,237.
-
-## Flaws in the rule
-
-1. **The limit of precision punishes the largest rises.** Mato Grosso do Sul has +13.4% (+8.7 to +19.5), one of the clearest in the country, and its 12 regions say "we cannot tell" because the range is over 5 points to one side. The limit should depend on the verdict, or be relative to the size of the rise.
-2. **The placebo cannot fail**, as said above. The dates must be kept out of the usual days.
-3. **"Cannot tell" with an area precise enough.** 21 regions pass the limit of 5 points and still get no verdict.
-4. **The ranges after borrowing treat the errors of the regions as independent.** One heat wave covers many, so those ranges are too narrow.
-5. **The years kept out are not fully kept out.** The hot-day limit uses all years, and so can the season. The rule should say which.
-6. **Most regions do not show their own number.** 437 of 510 show a larger area, so 442 clear rises are not 442 separate findings.
-7. **The second method is a weak check.** It uses the same deaths and the same hot days, and it dropped no region.
-8. **Two days miss part of the effect.** In the country the extra deaths go on for about a week. Starting the ordinary days 7, 10 or 14 days after a hot day gives +7.8% to +7.9%, so the usual deaths are not much affected.
-9. **The sum to 21 days depends on how the season is modelled**, and the rule asks for one model only.
-10. **The coordinates of the stations** change between files, and the rule does not say which to use.
+   Nordeste       +5.0±1.3 +3.1±1.7 +2.2±1.9 +0.6±2.0 +1.0±2.1 +0.7±2.2 -0.2±2.3 -0.8±2.4 -0.3±2.5
+   Norte          +3.7±1.2 +3.4±1.9 -0.2±2.1 +0.4±2.3 -0.6±2.5 -1.9±2.6 -2.3±2.8 -0.2±2.9 -0.5±3.0
+   Sudeste        +12.0±1.5 +6.3±2.2 +1.1±2.3 +0.4±2.4 +0.4±2.5 -0.2±2.6 -0.6±2.7 -0.8±2.7 -0.4±2.8
+   Sul            +12.6±1.9 +4.6±2.6 +0.0±2.7 +0.5±2.8 -1.6±2.9 -0.6±3.0 -0.3±3.1 +0.0±3.2 -0.1±3.3
