@@ -1,0 +1,201 @@
+Checks of the record of deaths in the heat view, January 1, 2027, macOS, Node 24.13.0, commit 8214262.
+
+== npm test
+ℹ fail 1
+ℹ pass 265
+ℹ tests 266
+✖ weather radar follows real Leaflet tiles in real time (4039.173292ms)
+The one that failed measures real time and the computer was very busy (load above 250).
+Alone, five runs each: this branch failed 3, a clean copy of main failed 5.
+
+== npm run cf:check
+exit 0 (dry run)
+
+== npm run validate
+Artifact is valid ESM and exports default.fetch
+
+== npm run seo:check
+Search audit passed for 3557 pages with unique metadata and reachable canonical URLs.
+
+== community check
+Community checks passed.
+
+== browser check, chromium
+chromium ok   desk pt 3550308 
+chromium ok   desk pt 3550308: no page error 
+chromium ok   desk pt 2927408 
+chromium ok   desk pt 2927408: no page error 
+chromium ok   desk pt 1506807 
+chromium ok   desk pt 1506807: no page error 
+chromium ok   desk pt 4115200 
+chromium ok   desk pt 4115200: no page error 
+chromium ok   desk en 3550308 
+chromium ok   desk en 3550308: no page error 
+chromium ok   desk en 2927408 
+chromium ok   desk en 2927408: no page error 
+chromium ok   desk en 1506807 
+chromium ok   desk en 1506807: no page error 
+chromium ok   desk en 4115200 
+chromium ok   desk en 4115200: no page error 
+chromium ok   phone pt 3550308 
+chromium ok   phone pt 3550308: no page error 
+chromium ok   phone pt 2927408 
+chromium ok   phone pt 2927408: no page error 
+chromium ok   phone pt 1506807 
+chromium ok   phone pt 1506807: no page error 
+chromium ok   phone pt 4115200 
+chromium ok   phone pt 4115200: no page error 
+chromium ok   phone en 3550308 
+chromium ok   phone en 3550308: no page error 
+chromium ok   phone en 2927408 
+chromium ok   phone en 2927408: no page error 
+chromium ok   phone en 1506807 
+chromium ok   phone en 1506807: no page error 
+chromium ok   phone en 4115200 
+chromium ok   phone en 4115200: no page error 
+chromium ok   small pt 3550308 
+chromium ok   small pt 3550308: no page error 
+chromium ok   small pt 2927408 
+chromium ok   small pt 2927408: no page error 
+chromium ok   small pt 1506807 
+chromium ok   small pt 1506807: no page error 
+chromium ok   small pt 4115200 
+chromium ok   small pt 4115200: no page error 
+chromium ok   small en 3550308 
+chromium ok   small en 3550308: no page error 
+chromium ok   small en 2927408 
+chromium ok   small en 2927408: no page error 
+chromium ok   small en 1506807 
+chromium ok   small en 1506807: no page error 
+chromium ok   small en 4115200 
+chromium ok   small en 4115200: no page error 
+chromium ok   record stays without forecast and INMET 
+chromium ok   forecast gone: no page error 
+chromium ok   panel whole without the file 
+chromium ok   asks again at the next place 
+chromium ok   file fails, then comes back: no page error 
+chromium ok   Noronha has no number of Recife 
+chromium ok   Noronha: no page error 
+chromium ok   link reached by Tab, in view, with a ring 
+chromium ok   keyboard: no page error 
+chromium failures: 0
+
+== browser check, webkit
+webkit ok   desk pt 3550308 
+webkit ok   desk pt 3550308: no page error 
+webkit ok   desk pt 2927408 
+webkit ok   desk pt 2927408: no page error 
+webkit ok   desk pt 1506807 
+webkit ok   desk pt 1506807: no page error 
+webkit ok   desk pt 4115200 
+webkit ok   desk pt 4115200: no page error 
+webkit ok   desk en 3550308 
+webkit ok   desk en 3550308: no page error 
+webkit ok   desk en 2927408 
+webkit ok   desk en 2927408: no page error 
+webkit ok   desk en 1506807 
+webkit ok   desk en 1506807: no page error 
+webkit ok   desk en 4115200 
+webkit ok   desk en 4115200: no page error 
+webkit ok   phone pt 3550308 
+webkit ok   phone pt 3550308: no page error 
+webkit ok   phone pt 2927408 
+webkit ok   phone pt 2927408: no page error 
+webkit ok   phone pt 1506807 
+webkit ok   phone pt 1506807: no page error 
+webkit ok   phone pt 4115200 
+webkit ok   phone pt 4115200: no page error 
+webkit ok   phone en 3550308 
+webkit ok   phone en 3550308: no page error 
+webkit ok   phone en 2927408 
+webkit ok   phone en 2927408: no page error 
+webkit ok   phone en 1506807 
+webkit ok   phone en 1506807: no page error 
+webkit ok   phone en 4115200 
+webkit ok   phone en 4115200: no page error 
+webkit ok   small pt 3550308 
+webkit ok   small pt 3550308: no page error 
+webkit ok   small pt 2927408 
+webkit ok   small pt 2927408: no page error 
+webkit ok   small pt 1506807 
+webkit ok   small pt 1506807: no page error 
+webkit ok   small pt 4115200 
+webkit ok   small pt 4115200: no page error 
+webkit ok   small en 3550308 
+webkit ok   small en 3550308: no page error 
+webkit ok   small en 2927408 
+webkit ok   small en 2927408: no page error 
+webkit ok   small en 1506807 
+webkit ok   small en 1506807: no page error 
+webkit ok   small en 4115200 
+webkit ok   small en 4115200: no page error 
+webkit ok   record stays without forecast and INMET 
+webkit ok   forecast gone: no page error 
+webkit ok   panel whole without the file 
+webkit ok   asks again at the next place 
+webkit ok   file fails, then comes back: no page error 
+webkit ok   Noronha has no number of Recife 
+webkit ok   Noronha: no page error 
+webkit ok   link reached by Tab, in view, with a ring 
+webkit ok   keyboard: no page error 
+webkit failures: 0
+
+== browser check, firefox
+firefox ok   desk pt 3550308 
+firefox ok   desk pt 3550308: no page error 
+firefox ok   desk pt 2927408 
+firefox ok   desk pt 2927408: no page error 
+firefox ok   desk pt 1506807 
+firefox ok   desk pt 1506807: no page error 
+firefox ok   desk pt 4115200 
+firefox ok   desk pt 4115200: no page error 
+firefox ok   desk en 3550308 
+firefox ok   desk en 3550308: no page error 
+firefox ok   desk en 2927408 
+firefox ok   desk en 2927408: no page error 
+firefox ok   desk en 1506807 
+firefox ok   desk en 1506807: no page error 
+firefox ok   desk en 4115200 
+firefox ok   desk en 4115200: no page error 
+firefox ok   phone pt 3550308 
+firefox ok   phone pt 3550308: no page error 
+firefox ok   phone pt 2927408 
+firefox ok   phone pt 2927408: no page error 
+firefox ok   phone pt 1506807 
+firefox ok   phone pt 1506807: no page error 
+firefox ok   phone pt 4115200 
+firefox ok   phone pt 4115200: no page error 
+firefox ok   phone en 3550308 
+firefox ok   phone en 3550308: no page error 
+firefox ok   phone en 2927408 
+firefox ok   phone en 2927408: no page error 
+firefox ok   phone en 1506807 
+firefox ok   phone en 1506807: no page error 
+firefox ok   phone en 4115200 
+firefox ok   phone en 4115200: no page error 
+firefox ok   small pt 3550308 
+firefox ok   small pt 3550308: no page error 
+firefox ok   small pt 2927408 
+firefox ok   small pt 2927408: no page error 
+firefox ok   small pt 1506807 
+firefox ok   small pt 1506807: no page error 
+firefox ok   small pt 4115200 
+firefox ok   small pt 4115200: no page error 
+firefox ok   small en 3550308 
+firefox ok   small en 3550308: no page error 
+firefox ok   small en 2927408 
+firefox ok   small en 2927408: no page error 
+firefox ok   small en 1506807 
+firefox ok   small en 1506807: no page error 
+firefox ok   small en 4115200 
+firefox ok   small en 4115200: no page error 
+firefox ok   record stays without forecast and INMET 
+firefox ok   forecast gone: no page error 
+firefox ok   panel whole without the file 
+firefox ok   asks again at the next place 
+firefox ok   file fails, then comes back: no page error 
+firefox ok   Noronha has no number of Recife 
+firefox ok   Noronha: no page error 
+firefox ok   link reached by Tab, in view, with a ring 
+firefox ok   keyboard: no page error 
+firefox failures: 0
