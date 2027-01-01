@@ -1,24 +1,9 @@
-Checks of the record of deaths in the heat view, January 1, 2027, macOS, Node 24.13.0, commit 8214262.
+Checks of the record of deaths in the heat view, commit be6f6d0, January 1, 2027, macOS, Node 24.13.0.
 
-== npm test
-ℹ fail 1
-ℹ pass 265
-ℹ tests 266
-✖ weather radar follows real Leaflet tiles in real time (4039.173292ms)
-The one that failed measures real time and the computer was very busy (load above 250).
-Alone, five runs each: this branch failed 3, a clean copy of main failed 5.
-
-== npm run cf:check
-exit 0 (dry run)
-
-== npm run validate
-Artifact is valid ESM and exports default.fetch
-
-== npm run seo:check
-Search audit passed for 3557 pages with unique metadata and reachable canonical URLs.
-
-== community check
-Community checks passed.
+npm test: tests 266, pass 265, fail 1. The one that failed: "weather radar follows real Leaflet tiles in real time".
+It measures real time and the computer was overloaded. It also failed 5 of 5 runs on a clean main.
+npm run cf:check: exit 0 (dry run). npm run validate: Artifact is valid ESM and exports default.fetch. npm run seo:check: passed for 3557 pages.
+Community check: Community checks passed.
 
 == browser check, chromium
 chromium ok   desk pt 3550308 
