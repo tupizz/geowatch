@@ -1,14 +1,11 @@
-Checks of the study of deaths on the hottest days, after the corrections of the stations. January 1, 2027, macOS, Node 24.13.0.
+Checks of the study of deaths on the hottest days, after the review of PAMF2. January 1, 2027, macOS, Node 24.13.0, commit 1c3b024.
 
-npm test, on 3d6e3bd: tests 260, pass 259, fail 1. The one that failed: "weather radar follows real Leaflet tiles in real time".
-It measures real time and the computer was overloaded. It also failed 5 of 5 runs on a clean main.
-The last two commits, up to 8b5370e, change only sentences of docs/HEAT_DEATHS.md.
-python3 -m unittest discover -s scripts -p 'test_*.py': Ran 167 tests. OK (skipped=1)
-npm run cf:check: exit 0 (dry run). npm run validate: Artifact is valid ESM and exports default.fetch. npm run seo:check: passed for 3557 pages.
+npm test: tests 260, pass 260, fail 0.
+python3 -m unittest discover -s scripts -p 'test_*.py': Ran 167 tests in 175.164s. OK (skipped=1)
+npm run cf:check: exit 0 (dry run). npm run validate: exit 0.
 Community check, on the last commit: Community checks passed.
-python -m unittest test_measured, in scripts/heat_deaths: 2 tests, OK. Each fails on the code before its correction.
 
-== study.py --open, with the corrected stations
+== study.py --open
 
 1. The whole country, deaths over the hot day and the next against usual, % (95% range)
    main                               +8.0 (+6.7 to +9.3)
@@ -25,6 +22,9 @@ python -m unittest test_measured, in scripts/heat_deaths: 2 tests, OK. Each fail
    2008 to 2018                       +8.9 (+7.1 to +10.7)
    2019 to 2025                       +7.1 (+5.2 to +9.0)
    only regions with a checked temperature +7.8 (+6.5 to +9.1)
+   ERA5-Land in every region          +8.0 (+6.7 to +9.4)
+   the 57 regions with a station, as in the study +3.0 (+2.1 to +3.9)
+   the 57 regions with a station, with ERA5-Land +2.7 (+1.9 to +3.5)
 
 2. The same dates of the calendar in other years, when it was not hot. It should give about zero
    [-0.01, -0.28, 0.25]
@@ -54,7 +54,7 @@ python -m unittest test_measured, in scripts/heat_deaths: 2 tests, OK. Each fail
    final: {'cannot tell': 160, 'no clear rise': 41, 'rise': 309} {'depends on November 2023': 7, 'dropped in the first run': 62, 'no area is precise enough': 12, 'the range is too wide': 70, 'the second method disagrees': 9}
 
 7. January to June 2026, never used above
-   {'country': [5.16, 0.1, 10.48], 'rise': [5.9, -19.61, 39.5], 'no clear rise': [3.82, 0.31, 7.45], 'cannot tell': [4.64, 0.2, 9.27]}
+   {'country': [5.2, 0.04, 10.62], 'rise': [5.95, -19.98, 40.29], 'no clear rise': [3.85, 0.33, 7.48], 'cannot tell': [4.64, 0.09, 9.4]}
 
 8. The days after, in one model with the season, the day of the week and holidays
    Brasil         to day 1: +9.8 ± 0.9, to day 3: +12.5 ± 1.6, to day 7: +14.4 ± 2.6, to day 14: +14.2 ± 2.6, to day 21: +12.8 ± 2.9, to day 28: +11.4 ± 3.0
@@ -70,3 +70,222 @@ python -m unittest test_measured, in scripts/heat_deaths: 2 tests, OK. Each fail
    Norte          +3.7±1.2 +3.4±1.9 -0.2±2.1 +0.4±2.3 -0.6±2.5 -1.9±2.6 -2.3±2.8 -0.2±2.9 -0.5±3.0
    Sudeste        +12.0±1.5 +6.3±2.2 +1.1±2.3 +0.4±2.4 +0.3±2.5 -0.2±2.6 -0.6±2.7 -0.7±2.7 -0.4±2.8
    Sul            +12.6±1.9 +4.6±2.6 +0.0±2.7 +0.5±2.8 -1.6±2.9 -0.6±3.0 -0.3±3.1 +0.0±3.2 -0.1±3.3
+
+== moved.py
+
+ERA5-Land against the closest station: regions by part and by the days between them, 0 is the same day
+part          days
+Norte         0        37
+Nordeste      0       121
+Sudeste       0       114
+Sul           0        84
+Centro-Oeste  0        40
+
+Real deaths
+the count of the study: +8.00 (+6.67 to +9.35)
+each day around the first hot day of a run, which has no hot day in the four before it, and the next day when it is not hot
+   day -3: +1.21 (+0.59 to +1.84)  
+   day -2: +1.58 (+0.96 to +2.20)  
+   day -1: +2.99 (+2.42 to +3.56)  Centro-Oeste +3.85 (+1.59 to +6.17), Nordeste +0.77 (-0.11 to +1.66), Norte +3.25 (+1.33 to +5.20), Sudeste +4.01 (+3.07 to +4.95), Sul +3.62 (+2.50 to +4.75)
+   day +0: +6.02 (+5.43 to +6.62)  Centro-Oeste +6.25 (+4.12 to +8.42), Nordeste +3.42 (+2.43 to +4.42), Norte +2.34 (-0.02 to +4.76), Sudeste +6.99 (+5.92 to +8.07), Sul +8.95 (+7.75 to +10.15)
+   day +1: +3.36 (+2.63 to +4.09)  
+   ordinary days as warm as the day before, with no hot day near: +3.42
+every temperature written some days late, or early with a minus: the count of the study
+   -2 days: +5.91 (+4.68 to +7.15), and the day before +1.26 (+0.66 to +1.87)
+   -1 days: +7.65 (+6.36 to +8.96), and the day before +1.76 (+1.16 to +2.36)
+   +1 days: +6.39 (+4.96 to +7.84), and the day before +5.81 (+5.22 to +6.41)
+   +2 days: +4.83 (+3.37 to +6.31), and the day before +4.89 (+4.19 to +5.60)
+the hot dates moved by weeks, without the days that were hot or up to three days after
+   -4 weeks: +0.45 (-0.25 to +1.16)
+   -3 weeks: +0.44 (-0.07 to +0.95)
+   -2 weeks: +0.10 (-0.35 to +0.55)
+   -1 weeks: +0.80 (+0.30 to +1.29)
+   +1 weeks: -0.20 (-0.72 to +0.33)
+   +2 weeks: -0.81 (-1.28 to -0.33)
+   +3 weeks: -0.80 (-1.33 to -0.26)
+   +4 weeks: -1.23 (-1.69 to -0.77)
+the hot dates moved by years, without the days that were hot or up to three days after
+   -3 years: +0.45 (-0.13 to +1.03)
+   -2 years: +0.26 (-0.30 to +0.83)
+   -1 years: +0.23 (-0.24 to +0.70)
+   +1 years: -0.20 (-0.68 to +0.28)
+   +2 years: +0.18 (-0.38 to +0.74)
+   +3 years: +0.44 (-0.10 to +0.98)
+the hot dates of another region, more than 1000 km away and drawn at random
+   -0.11 (-0.49 to +0.27)
+   +0.01 (-0.36 to +0.39)
+   +0.63 (+0.23 to +1.02)
+
+== moved.py --invented
+
+Invented deaths, 8% more on the hot day and the next
+the count of the study: +8.10 (+7.89 to +8.30)
+each day around the first hot day of a run, which has no hot day in the four before it, and the next day when it is not hot
+   day -3: +0.20 (-0.23 to +0.62)  
+   day -2: -0.57 (-0.98 to -0.16)  
+   day -1: -0.02 (-0.43 to +0.39)  Centro-Oeste +0.01 (-1.74 to +1.79), Nordeste -0.15 (-0.88 to +0.58), Norte -0.60 (-2.23 to +1.07), Sudeste -0.09 (-0.69 to +0.52), Sul +0.69 (-0.39 to +1.78)
+   day +0: +7.95 (+7.54 to +8.37)  Centro-Oeste +8.36 (+6.54 to +10.21), Nordeste +7.77 (+6.98 to +8.56), Norte +8.15 (+6.61 to +9.71), Sudeste +7.88 (+7.25 to +8.50), Sul +8.30 (+7.25 to +9.36)
+   day +1: +7.94 (+7.40 to +8.49)  
+   ordinary days as warm as the day before, with no hot day near: -0.05
+every temperature written some days late, or early with a minus: the count of the study
+   -2 days: +3.43 (+3.07 to +3.79), and the day before +0.21 (-0.19 to +0.61)
+   -1 days: +5.73 (+5.47 to +5.99), and the day before -0.44 (-0.84 to -0.05)
+   +1 days: +5.26 (+5.05 to +5.47), and the day before +7.56 (+7.15 to +7.97)
+   +2 days: +2.80 (+2.50 to +3.11), and the day before +7.28 (+6.86 to +7.72)
+the hot dates moved by weeks, without the days that were hot or up to three days after
+   -4 weeks: -0.07 (-0.32 to +0.18)
+   -3 weeks: -0.35 (-0.58 to -0.12)
+   -2 weeks: +0.04 (-0.20 to +0.29)
+   -1 weeks: -0.03 (-0.29 to +0.22)
+   +1 weeks: +0.01 (-0.25 to +0.26)
+   +2 weeks: -0.04 (-0.29 to +0.20)
+   +3 weeks: -0.01 (-0.24 to +0.22)
+   +4 weeks: +0.23 (-0.00 to +0.46)
+the hot dates moved by years, without the days that were hot or up to three days after
+   -3 years: -0.02 (-0.26 to +0.23)
+   -2 years: -0.23 (-0.47 to +0.02)
+   -1 years: -0.05 (-0.26 to +0.17)
+   +1 years: -0.16 (-0.39 to +0.07)
+   +2 years: -0.04 (-0.31 to +0.22)
+   +3 years: +0.04 (-0.27 to +0.35)
+the hot dates of another region, more than 1000 km away and drawn at random
+   +0.12 (-0.10 to +0.34)
+   +0.09 (-0.16 to +0.35)
+   -0.07 (-0.30 to +0.16)
+
+Invented deaths, no rise, and 3% fewer from the 4th to the 10th day after
+the count of the study: +0.77 (+0.55 to +1.00)
+each day around the first hot day of a run, which has no hot day in the four before it, and the next day when it is not hot
+   day -3: -0.34 (-0.76 to +0.09)  
+   day -2: -0.13 (-0.60 to +0.33)  
+   day -1: -0.36 (-0.79 to +0.06)  Centro-Oeste -0.32 (-2.07 to +1.47), Nordeste -0.58 (-1.31 to +0.15), Norte -0.21 (-1.70 to +1.29), Sudeste -0.22 (-0.95 to +0.53), Sul -0.45 (-1.53 to +0.64)
+   day +0: +0.58 (+0.15 to +1.01)  Centro-Oeste -1.82 (-3.61 to +0.00), Nordeste +0.97 (+0.20 to +1.74), Norte -0.19 (-1.68 to +1.31), Sudeste +0.48 (-0.27 to +1.24), Sul +1.25 (+0.20 to +2.30)
+   day +1: +1.11 (+0.58 to +1.65)  
+   ordinary days as warm as the day before, with no hot day near: -0.11
+every temperature written some days late, or early with a minus: the count of the study
+   -2 days: +0.09 (-0.13 to +0.31), and the day before -0.40 (-0.80 to -0.01)
+   -1 days: +0.42 (+0.21 to +0.63), and the day before -0.17 (-0.61 to +0.27)
+   +1 days: +0.70 (+0.49 to +0.91), and the day before +0.42 (+0.00 to +0.85)
+   +2 days: +0.53 (+0.31 to +0.75), and the day before +0.76 (+0.37 to +1.16)
+the hot dates moved by weeks, without the days that were hot or up to three days after
+   -4 weeks: +0.09 (-0.17 to +0.34)
+   -3 weeks: +0.16 (-0.09 to +0.40)
+   -2 weeks: +0.12 (-0.14 to +0.37)
+   -1 weeks: -0.24 (-0.55 to +0.08)
+   +1 weeks: -2.81 (-3.08 to -2.54)
+   +2 weeks: -0.55 (-0.83 to -0.27)
+   +3 weeks: -0.06 (-0.30 to +0.17)
+   +4 weeks: -0.05 (-0.30 to +0.19)
+the hot dates moved by years, without the days that were hot or up to three days after
+   -3 years: +0.20 (-0.04 to +0.45)
+   -2 years: +0.09 (-0.19 to +0.37)
+   -1 years: -0.07 (-0.32 to +0.19)
+   +1 years: +0.21 (-0.04 to +0.45)
+   +2 years: -0.27 (-0.53 to -0.00)
+   +3 years: -0.07 (-0.40 to +0.26)
+the hot dates of another region, more than 1000 km away and drawn at random
+   -0.05 (-0.30 to +0.21)
+   -0.02 (-0.26 to +0.21)
+   -0.23 (-0.49 to +0.03)
+
+== agree.py
+city              r   grid-station  same hot days  within a day | station: limit, rise (95%)       | grid: limit, rise (95%)          | heat index, grid                 | used in the study
+Rio de Janeiro  0.96   -2.2 °C        66%          72%   |  38.0 +10.4 ( +7.9 to +13.0) |  35.6 +10.2 ( +7.3 to +13.2) |  38.7  +7.2 ( +4.6 to  +9.9) |  35.6 +10.2 ( +7.3 to +13.2)
+Campo Grande    0.92   -2.0 °C        71%          79%   |  36.7 +12.9 ( +5.6 to +20.6) |  34.7 +12.4 ( +3.3 to +22.4) |  35.0 +11.7 ( +4.4 to +19.5) |  34.7 +12.4 ( +3.3 to +22.4)
+Porto Alegre    0.96   -1.1 °C        76%          84%   |  35.8 +12.7 ( +6.5 to +19.3) |  34.4 +12.9 ( +6.3 to +20.0) |  38.3 +13.1 ( +7.6 to +19.0) |  34.4 +12.9 ( +6.3 to +20.0)
+Cuiabá          0.91   -1.7 °C        73%          83%   |  40.0 +13.1 ( +6.6 to +20.0) |  38.0 +11.3 ( +4.7 to +18.3) |  39.7  +8.4 ( +4.1 to +12.8) |  38.0 +11.3 ( +4.7 to +18.3)
+Goiânia         0.88   -2.6 °C        71%          82%   |  37.0 +11.0 ( +4.8 to +17.5) |  34.7 +11.6 ( +5.8 to +17.8) |  33.3  +8.6 ( +4.5 to +12.8) |  34.7 +11.6 ( +5.8 to +17.8)
+Manaus          0.80   -2.1 °C        65%          72%   |  36.7  +7.0 ( +3.5 to +10.7) |  35.4  +5.7 ( +2.4 to  +9.0) |  39.0  +0.2 ( -2.5 to  +2.9) |  35.4  +5.7 ( +2.4 to  +9.0)
+Teresina        0.89   -1.1 °C        56%          79%   |  39.2  +5.7 ( +2.0 to  +9.5) |  38.5  +4.8 ( +1.2 to  +8.6) |  38.8  +1.6 ( -2.5 to  +5.8) |  38.5  +4.8 ( +1.2 to  +8.6)
+São Paulo       0.94   -2.0 °C        59%          72%   |  33.8  +7.8 ( +5.1 to +10.7) |  31.3  +7.4 ( +4.2 to +10.7) |  31.7  +7.5 ( +5.1 to +10.0) |  31.3  +7.4 ( +4.2 to +10.7)
+Belo Horizonte  0.91   -1.8 °C        73%          80%   |  33.7  +8.0 ( +1.5 to +14.9) |  32.2  +9.3 ( +2.4 to +16.6) |  31.5  +7.1 ( +0.8 to +13.9) |  32.2  +9.3 ( +2.4 to +16.6)
+Curitiba        0.95   -2.1 °C        63%          78%   |  32.0  +4.1 ( +1.5 to  +6.7) |  29.1  +3.3 ( +0.8 to  +5.9) |  30.0  +2.4 ( -0.0 to  +5.0) |  29.1  +3.3 ( +0.8 to  +5.9)
+Brasília        0.90   -0.5 °C        78%          90%   |  32.7  +6.6 ( +4.0 to  +9.2) |  32.5  +6.5 ( +3.7 to  +9.3) |  30.8  +5.8 ( +2.5 to  +9.1) |  32.5  +6.5 ( +3.7 to  +9.3)
+Salvador        0.85   -2.7 °C        40%          55%   |  33.3  +1.9 ( -0.2 to  +4.1) |  30.1  +4.2 ( +1.8 to  +6.7) |  34.3  +4.8 ( +1.9 to  +7.7) |  33.3  +1.9 ( -0.3 to  +4.0)
+Fortaleza       0.68   -1.8 °C        29%          43%   |  33.4  -0.1 ( -2.5 to  +2.4) |  31.6  +1.0 ( -1.0 to  +3.1) |  35.1  +3.0 ( +0.9 to  +5.2) |  33.4  +0.1 ( -1.9 to  +2.3)
+Belém           0.73   -2.7 °C        51%          68%   |  35.4  +0.2 ( -2.4 to  +3.0) |  33.6  +0.6 ( -2.2 to  +3.4) |  37.0  -1.4 ( -3.8 to  +1.1) |  33.6  +0.6 ( -2.2 to  +3.4)
+median correlation 0.9
+seven known cities, station: +10.3% (+8.2 to +12.4)
+seven known cities, grid: +9.9% (+7.6 to +12.3)
+seven known cities, felt: +7.1% (+5.1 to +9.0)
+seven known cities, used: +9.9% (+7.6 to +12.3)
+all 14 capitals, station: +7.5% (+5.6 to +9.4)
+all 14 capitals, grid: +7.4% (+5.5 to +9.4)
+all 14 capitals, felt: +6.2% (+4.6 to +7.9)
+all 14 capitals, used: +7.1% (+5.1 to +9.1)
+$P agree.py $W/dados  4.29s user 0.65s system 71% cpu 6.947 total
+
+== invent.py, 10 sets
+limit | own number | middle region | state | cannot tell || clear rise | of them false | real rise not clear | range holds the truth
+± 4 points |   52.1 |  325.0 |  130.1 |    2.8 |  362.2 |    9.0 |   24.0 |   90.6
+± 5 points |   96.6 |  354.6 |   58.8 |    0.0 |  359.1 |    8.7 |   28.4 |   90.9
+± 6 points |  159.0 |  325.4 |   25.6 |    0.0 |  350.3 |    8.0 |   34.1 |   91.0
+± 8 points |  296.0 |  209.0 |    5.0 |    0.0 |  333.5 |    6.1 |   47.6 |   91.9
+±10 points |  395.0 |  114.0 |    1.0 |    0.0 |  320.8 |    4.8 |   57.8 |   92.5
+$P invent.py $W/dados 10  12.52s user 0.81s system 90% cpu 14.723 total
+
+== study.py --grid --open, to compare only
+
+1. The whole country, deaths over the hot day and the next against usual, % (95% range)
+   main                               +8.0 (+6.7 to +9.4)
+   days in a row counted twice, as first frozen +9.2 (+7.5 to +11.0)
+   28 days each side                  +8.0 (+6.6 to +9.4)
+   without the shape of the season    +7.2 (+5.8 to +8.6)
+   hottest 5% of days                 +6.9 (+5.9 to +7.9)
+   heat index                         +7.0 (+5.8 to +8.3)
+   warm nights (lowest of the day)    +6.5 (+5.1 to +7.9)
+   without November 2023              +7.6 (+6.5 to +8.8)
+   aged 65 or more                    +10.2 (+8.4 to +12.0)
+   at home                            +11.4 (+9.6 to +13.3)
+   only to 2023                       +8.6 (+7.0 to +10.2)
+   2008 to 2018                       +8.9 (+7.0 to +10.8)
+   2019 to 2025                       +7.0 (+5.2 to +8.9)
+   only regions with a checked temperature +7.8 (+6.5 to +9.1)
+   ERA5-Land in every region          +8.0 (+6.7 to +9.4)
+   the 57 regions with a station, as in the study +2.7 (+1.9 to +3.5)
+   the 57 regions with a station, with ERA5-Land +2.7 (+1.9 to +3.5)
+
+2. The same dates of the calendar in other years, when it was not hot. It should give about zero
+   [-0.01, -0.28, 0.25]
+
+3. Which way of borrowing tells best the years it did not see? Learns from 2008 to 2018, scored on 2019 to 2025
+   nearby     1262.1  worse than the best by    0.0 (95% of draws +0.0 to +0.0)
+   nested     1273.7  worse than the best by   11.6 (95% of draws -41.8 to +57.8)
+   state      1419.8  worse than the best by  157.7 (95% of draws -154.8 to +508.0)
+   country    1492.6  worse than the best by  230.5 (95% of draws -517.0 to +1296.7)
+   middle     1609.9  worse than the best by  347.9 (95% of draws +188.5 to +516.4)
+   own        2044.5  worse than the best by  782.4 (95% of draws +429.4 to +1127.7)
+   sizes of the real differences: {'nested: own, middle, state': [0.0198, 0.0332, 0.0387], 'nearby: own, distance': [0.0, 0.0506]}
+
+4. Do the labels and the differences hold on the years kept out?
+   region: rise           302 regions, later: [8.52, 5.77, 11.35]
+   region: no clear rise   51 regions, later: [2.54, 1.52, 3.58]
+   region: cannot tell    157 regions, later: [4.96, 4.16, 5.78]
+   region: slope of the later rise on the earlier guess, 1 is perfect and 0 is no use: [0.66, 0.4, 0.95]
+   the same slope inside each state, its range, and the largest of 200 with the regions shuffled inside their states: [0.8, 0.52, 1.04, 0.29]
+   areas that may have a number: ('state', 'middle', 'region') | the count is biased, so none has: False
+
+5. All the years, 2008 to 2025
+   level shown: {np.str_('middle'): np.int64(291), np.str_('none'): np.int64(18), np.str_('region'): np.int64(68), np.str_('state'): np.int64(133)}
+   verdict: {np.str_('cannot tell'): np.int64(91), np.str_('no clear rise'): np.int64(60), np.str_('rise'): np.int64(359)}
+
+6. Checks of each number: the second method, and without November 2023
+   final: {'cannot tell': 156, 'no clear rise': 58, 'rise': 296} {'depends on November 2023': 8, 'dropped in the first run': 60, 'no area is precise enough': 18, 'the range is too wide': 61, 'the second method disagrees': 9}
+
+7. January to June 2026, never used above
+   {'country': [5.72, 1.75, 9.84], 'rise': [6.64, -3.73, 18.11], 'no clear rise': [2.98, -1.06, 7.18], 'cannot tell': [5.98, 2.4, 9.69]}
+
+8. The days after, in one model with the season, the day of the week and holidays
+   Brasil         to day 1: +9.7 ± 0.9, to day 3: +12.4 ± 1.6, to day 7: +14.4 ± 2.6, to day 14: +14.3 ± 2.6, to day 21: +12.9 ± 2.9, to day 28: +11.4 ± 3.0
+   Centro-Oeste   to day 1: +8.6 ± 1.7, to day 3: +13.1 ± 2.4, to day 7: +19.9 ± 2.9, to day 14: +23.9 ± 3.0, to day 21: +21.4 ± 4.0, to day 28: +23.8 ± 4.2
+   Nordeste       to day 1: +4.3 ± 0.8, to day 3: +6.6 ± 1.0, to day 7: +7.8 ± 1.3, to day 14: +8.5 ± 2.0, to day 21: +7.2 ± 2.5, to day 28: +5.1 ± 3.4
+   Norte          to day 1: +4.5 ± 1.9, to day 3: +5.0 ± 1.9, to day 7: +4.1 ± 2.7, to day 14: +3.1 ± 3.3, to day 21: +3.2 ± 3.9, to day 28: +3.5 ± 4.8
+   Sudeste        to day 1: +12.4 ± 1.6, to day 3: +15.1 ± 2.9, to day 7: +18.1 ± 4.8, to day 14: +17.3 ± 4.6, to day 21: +15.8 ± 5.2, to day 28: +14.5 ± 5.5
+   Sul            to day 1: +13.2 ± 2.0, to day 3: +16.2 ± 3.3, to day 7: +15.6 ± 5.1, to day 14: +15.0 ± 4.9, to day 21: +13.7 ± 5.1, to day 28: +10.7 ± 4.9
+
+9. Each day by how long ago the last hot day was, against usual, and what chance alone gives
+   Centro-Oeste   +11.7±1.7 +5.8±2.9 +6.0±3.2 +3.1±3.4 +4.6±3.6 +2.2±3.7 +2.0±3.9 +0.5±4.0 +0.6±4.1
+   Nordeste       +4.8±1.3 +3.4±1.8 +2.1±1.9 +1.0±2.0 +0.9±2.1 -0.1±2.2 -0.2±2.3 -0.9±2.4 -0.2±2.5
+   Norte          +3.5±1.2 +3.0±1.9 -0.4±2.1 +0.3±2.3 -0.6±2.5 -1.8±2.7 -2.7±2.8 -0.3±3.0 -1.3±3.1
+   Sudeste        +12.0±1.5 +6.3±2.2 +1.1±2.3 +0.4±2.4 +0.4±2.5 -0.2±2.6 -0.6±2.7 -0.7±2.7 -0.4±2.8
+   Sul            +12.6±1.9 +4.7±2.6 +0.0±2.7 +0.6±2.8 -1.4±2.9 -0.6±3.0 -0.4±3.1 -0.1±3.2 -0.1±3.3
