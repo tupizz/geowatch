@@ -1,72 +1,72 @@
-Checks of the study of deaths on the hottest days, after the correction of the stations. January 1, 2027, macOS, Node 24.13.0.
+Checks of the study of deaths on the hottest days, after the corrections of the stations. January 1, 2027, macOS, Node 24.13.0.
 
-npm test, on c52aa71: tests 260, pass 259, fail 1. The one that failed: "weather radar follows real Leaflet tiles in real time".
+npm test, on 3d6e3bd: tests 260, pass 259, fail 1. The one that failed: "weather radar follows real Leaflet tiles in real time".
 It measures real time and the computer was overloaded. It also failed 5 of 5 runs on a clean main.
-The last commit, 0fe936a, changes only text in docs. On it:
+The last two commits, up to 8b5370e, change only sentences of docs/HEAT_DEATHS.md.
 python3 -m unittest discover -s scripts -p 'test_*.py': Ran 167 tests. OK (skipped=1)
 npm run cf:check: exit 0 (dry run). npm run validate: Artifact is valid ESM and exports default.fetch. npm run seo:check: passed for 3557 pages.
-Community check: Community checks passed.
-python -m unittest test_measured, in scripts/heat_deaths: OK. On the code before the correction: FAILED.
+Community check, on the last commit: Community checks passed.
+python -m unittest test_measured, in scripts/heat_deaths: 2 tests, OK. Each fails on the code before its correction.
 
 == study.py --open, with the corrected stations
 
 1. The whole country, deaths over the hot day and the next against usual, % (95% range)
    main                               +8.0 (+6.7 to +9.3)
-   days in a row counted twice, as first frozen +9.2 (+7.5 to +11.0)
-   28 days each side                  +8.0 (+6.6 to +9.4)
-   without the shape of the season    +7.2 (+5.8 to +8.6)
+   days in a row counted twice, as first frozen +9.3 (+7.5 to +11.0)
+   28 days each side                  +8.0 (+6.7 to +9.4)
+   without the shape of the season    +7.2 (+5.9 to +8.6)
    hottest 5% of days                 +6.9 (+5.8 to +7.9)
    heat index                         +7.0 (+5.8 to +8.3)
    warm nights (lowest of the day)    +6.4 (+5.0 to +7.8)
-   without November 2023              +7.6 (+6.4 to +8.7)
+   without November 2023              +7.6 (+6.5 to +8.8)
    aged 65 or more                    +10.1 (+8.3 to +11.9)
    at home                            +11.4 (+9.6 to +13.2)
-   only to 2023                       +8.6 (+7.0 to +10.1)
-   2008 to 2018                       +8.9 (+7.0 to +10.7)
+   only to 2023                       +8.6 (+7.0 to +10.2)
+   2008 to 2018                       +8.9 (+7.1 to +10.7)
    2019 to 2025                       +7.1 (+5.2 to +9.0)
    only regions with a checked temperature +7.8 (+6.5 to +9.1)
 
 2. The same dates of the calendar in other years, when it was not hot. It should give about zero
-   [-0.01, -0.27, 0.25]
+   [-0.01, -0.28, 0.25]
 
 3. Which way of borrowing tells best the years it did not see? Learns from 2008 to 2018, scored on 2019 to 2025
-   nearby     1257.5  worse than the best by    0.0 (95% of draws +0.0 to +0.0)
-   nested     1261.9  worse than the best by    4.4 (95% of draws -57.0 to +59.8)
-   state      1394.4  worse than the best by  136.9 (95% of draws -188.5 to +491.6)
-   country    1456.8  worse than the best by  199.3 (95% of draws -558.9 to +1256.9)
-   middle     1592.9  worse than the best by  335.4 (95% of draws +176.7 to +493.9)
-   own        2039.2  worse than the best by  781.7 (95% of draws +451.3 to +1106.6)
-   sizes of the real differences: {'nested: own, middle, state': [0.0204, 0.0335, 0.0361], 'nearby: own, distance': [0.0, 0.0511]}
+   nearby     1262.8  worse than the best by    0.0 (95% of draws +0.0 to +0.0)
+   nested     1265.8  worse than the best by    3.0 (95% of draws -57.6 to +56.5)
+   state      1397.3  worse than the best by  134.5 (95% of draws -192.3 to +494.6)
+   country    1452.8  worse than the best by  190.0 (95% of draws -571.2 to +1254.0)
+   middle     1597.8  worse than the best by  335.0 (95% of draws +180.9 to +492.5)
+   own        2059.4  worse than the best by  796.5 (95% of draws +458.4 to +1131.4)
+   sizes of the real differences: {'nested: own, middle, state': [0.0213, 0.0333, 0.036], 'nearby: own, distance': [0.0, 0.0515]}
 
 4. Do the labels and the differences hold on the years kept out?
-   region: rise           327 regions, later: [8.42, 5.72, 11.19]
-   region: no clear rise   41 regions, later: [2.19, 0.99, 3.41]
-   region: cannot tell    142 regions, later: [5.45, 4.54, 6.36]
+   region: rise           323 regions, later: [8.43, 5.7, 11.23]
+   region: no clear rise   45 regions, later: [2.51, 1.33, 3.71]
+   region: cannot tell    142 regions, later: [5.45, 4.55, 6.36]
    region: slope of the later rise on the earlier guess, 1 is perfect and 0 is no use: [0.65, 0.39, 0.94]
-   the same slope inside each state, its range, and the largest of 200 with the regions shuffled inside their states: [0.76, 0.5, 0.97, 0.3]
+   the same slope inside each state, its range, and the largest of 200 with the regions shuffled inside their states: [0.76, 0.5, 0.97, 0.29]
    areas that may have a number: ('state', 'middle', 'region') | the count is biased, so none has: False
 
 5. All the years, 2008 to 2025
    level shown: {np.str_('middle'): np.int64(299), np.str_('none'): np.int64(12), np.str_('region'): np.int64(69), np.str_('state'): np.int64(130)}
-   verdict: {np.str_('cannot tell'): np.int64(101), np.str_('no clear rise'): np.int64(41), np.str_('rise'): np.int64(368)}
+   verdict: {np.str_('cannot tell'): np.int64(96), np.str_('no clear rise'): np.int64(41), np.str_('rise'): np.int64(373)}
 
 6. Checks of each number: the second method, and without November 2023
-   final: {'cannot tell': 165, 'no clear rise': 41, 'rise': 304} {'depends on November 2023': 7, 'dropped in the first run': 62, 'no area is precise enough': 12, 'the range is too wide': 75, 'the second method disagrees': 9}
+   final: {'cannot tell': 160, 'no clear rise': 41, 'rise': 309} {'depends on November 2023': 7, 'dropped in the first run': 62, 'no area is precise enough': 12, 'the range is too wide': 70, 'the second method disagrees': 9}
 
 7. January to June 2026, never used above
-   {'country': [5.11, 0.09, 10.37], 'rise': [5.8, -19.64, 39.3], 'no clear rise': [3.81, 0.3, 7.45], 'cannot tell': [4.65, -0.09, 9.61]}
+   {'country': [5.16, 0.1, 10.48], 'rise': [5.9, -19.61, 39.5], 'no clear rise': [3.82, 0.31, 7.45], 'cannot tell': [4.64, 0.2, 9.27]}
 
 8. The days after, in one model with the season, the day of the week and holidays
-   Brasil         to day 1: +9.8 ± 0.9, to day 3: +12.5 ± 1.6, to day 7: +14.4 ± 2.6, to day 14: +14.2 ± 2.6, to day 21: +12.8 ± 2.9, to day 28: +11.3 ± 3.0
+   Brasil         to day 1: +9.8 ± 0.9, to day 3: +12.5 ± 1.6, to day 7: +14.4 ± 2.6, to day 14: +14.2 ± 2.6, to day 21: +12.8 ± 2.9, to day 28: +11.4 ± 3.0
    Centro-Oeste   to day 1: +8.6 ± 1.7, to day 3: +13.1 ± 2.4, to day 7: +19.9 ± 2.9, to day 14: +23.9 ± 3.0, to day 21: +21.4 ± 4.0, to day 28: +23.8 ± 4.2
-   Nordeste       to day 1: +4.6 ± 0.8, to day 3: +6.8 ± 1.0, to day 7: +7.8 ± 1.4, to day 14: +8.1 ± 1.8, to day 21: +6.8 ± 2.3, to day 28: +4.9 ± 3.1
+   Nordeste       to day 1: +4.6 ± 0.8, to day 3: +6.8 ± 1.0, to day 7: +7.8 ± 1.3, to day 14: +8.1 ± 1.8, to day 21: +6.9 ± 2.3, to day 28: +4.9 ± 3.2
    Norte          to day 1: +4.6 ± 1.9, to day 3: +5.9 ± 1.9, to day 7: +4.8 ± 2.7, to day 14: +3.6 ± 3.2, to day 21: +3.7 ± 3.8, to day 28: +3.7 ± 4.7
-   Sudeste        to day 1: +12.3 ± 1.6, to day 3: +15.1 ± 2.9, to day 7: +18.0 ± 4.8, to day 14: +17.3 ± 4.7, to day 21: +15.8 ± 5.2, to day 28: +14.4 ± 5.5
+   Sudeste        to day 1: +12.3 ± 1.6, to day 3: +15.1 ± 2.9, to day 7: +18.0 ± 4.8, to day 14: +17.3 ± 4.6, to day 21: +15.8 ± 5.2, to day 28: +14.4 ± 5.5
    Sul            to day 1: +13.2 ± 2.0, to day 3: +16.3 ± 3.3, to day 7: +15.7 ± 5.1, to day 14: +15.0 ± 4.9, to day 21: +13.6 ± 5.1, to day 28: +10.5 ± 4.8
 
 9. Each day by how long ago the last hot day was, against usual, and what chance alone gives
    Centro-Oeste   +11.7±1.7 +5.8±2.9 +6.0±3.2 +3.1±3.4 +4.6±3.6 +2.2±3.7 +2.0±3.9 +0.5±4.0 +0.6±4.1
-   Nordeste       +5.0±1.3 +3.1±1.7 +2.2±1.9 +0.6±2.0 +1.0±2.1 +0.7±2.2 -0.2±2.3 -0.8±2.4 -0.3±2.5
+   Nordeste       +5.0±1.3 +3.1±1.7 +2.2±1.9 +0.6±2.0 +1.0±2.1 +0.7±2.2 -0.1±2.3 -0.8±2.4 -0.2±2.5
    Norte          +3.7±1.2 +3.4±1.9 -0.2±2.1 +0.4±2.3 -0.6±2.5 -1.9±2.6 -2.3±2.8 -0.2±2.9 -0.5±3.0
-   Sudeste        +12.0±1.5 +6.3±2.2 +1.1±2.3 +0.4±2.4 +0.4±2.5 -0.2±2.6 -0.6±2.7 -0.8±2.7 -0.4±2.8
+   Sudeste        +12.0±1.5 +6.3±2.2 +1.1±2.3 +0.4±2.4 +0.3±2.5 -0.2±2.6 -0.6±2.7 -0.7±2.7 -0.4±2.8
    Sul            +12.6±1.9 +4.6±2.6 +0.0±2.7 +0.5±2.8 -1.6±2.9 -0.6±3.0 -0.3±3.1 +0.0±3.2 -0.1±3.3
