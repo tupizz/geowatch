@@ -1,7 +1,6 @@
-Checks of the record of deaths in the heat view, commit be6f6d0, January 1, 2027, macOS, Node 24.13.0.
+Checks of the record of deaths in the heat view, commit 91e53ef, January 1, 2027, macOS, Node 24.13.0.
 
-npm test: tests 266, pass 265, fail 1. The one that failed: "weather radar follows real Leaflet tiles in real time".
-It measures real time and the computer was overloaded. It also failed 5 of 5 runs on a clean main.
+npm test: tests 266, pass 266, fail 0.
 npm run cf:check: exit 0 (dry run). npm run validate: Artifact is valid ESM and exports default.fetch. npm run seo:check: passed for 3557 pages.
 Community check: Community checks passed.
 
